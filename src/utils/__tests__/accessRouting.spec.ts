@@ -3,6 +3,7 @@ import { moduleContract, type ModuleContractEntry } from '@/services/moduleContr
 import { NO_ACCESS_ROUTE, firstAccessibleRoute, routeMenuKeys } from '../menuPermissions'
 import { allAdminMenuItems } from '../adminMenu'
 import { moduleIcons } from '@/components/icons/moduleIcons'
+import { icons } from '@/components/icons/icons'
 
 function grant(keys: string[]) {
   const all = ['dashboard', ...allAdminMenuItems.map((item) => item.key)]
@@ -66,10 +67,12 @@ describe('sidebar icons', () => {
     expect(missing, `modules without an icon: ${missing.join(', ')}`).toEqual([])
   })
 
-  it('draws every icon on the 24px grid with at least one shape and a hex colour', () => {
-    for (const [key, icon] of Object.entries(moduleIcons)) {
-      expect(icon.shapes.length, key).toBeGreaterThan(0)
-      expect(icon.color, key).toMatch(/^#[0-9a-f]{6}$/)
+  it('points every module at an icon that exists in the icon set', () => {
+    for (const [key, name] of Object.entries(moduleIcons)) {
+      const icon = icons[name]
+      expect(icon, key).toBeDefined()
+      expect(icon.viewBox, key).toMatch(/^0 0 \d+ \d+$/)
+      expect(icon.body.length, key).toBeGreaterThan(0)
     }
   })
 })

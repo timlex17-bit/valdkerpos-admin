@@ -1,61 +1,35 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import AppIcon from './AppIcon.vue'
 import { getModuleIcon } from './moduleIcons'
 
 /**
- * A module's icon on a tile of its accent colour, as on the Android
- * dashboard: the glyph in white on a gradient of the module colour, or the
- * glyph in colour on a pale tint when `variant="soft"`.
+ * A module's icon in one of three treatments:
+ * - `plain`: the bare glyph in the surrounding text colour (sidebar);
+ * - `soft`: the glyph in brand colour on a pale brand tile (dashboard, Users);
+ * - `solid`: the glyph in white on a solid brand tile.
+ * `size` is the tile size; the glyph takes about 55% of it (all of it when
+ * plain).
  */
 const props = withDefaults(
   defineProps<{
     module: string
     size?: number
-    variant?: 'solid' | 'soft'
+    variant?: 'solid' | 'soft' | 'plain'
   }>(),
   { size: 32, variant: 'solid' },
 )
 
-const icon = computed(() => getModuleIcon(props.module))
-
-const lineCap = (cap?: string): 'round' | 'butt' | 'square' =>
-  cap === 'butt' || cap === 'square' ? cap : 'round'
-const glyph = computed(() => Math.round(props.size * 0.58))
-
-const tileStyle = computed(() => {
-  const color = icon.value.color
-  return props.variant === 'solid'
-    ? {
-        width: `${props.size}px`,
-        height: `${props.size}px`,
-        background: `linear-gradient(135deg, ${color}cc 0%, ${color} 100%)`,
-        color: '#ffffff',
-        boxShadow: `0 4px 10px ${color}40`,
-      }
-    : {
-        width: `${props.size}px`,
-        height: `${props.size}px`,
-        background: `${color}1f`,
-        color,
-      }
-})
+const name = computed(() => getModuleIcon(props.module))
+const glyph = computed(() => (props.variant === 'plain' ? props.size : Math.round(props.size * 0.55)))
+const tileStyle = computed(() =>
+  props.variant === 'plain' ? undefined : { width: `${props.size}px`, height: `${props.size}px` },
+)
 </script>
 
 <template>
-  <span class="module-icon" :style="tileStyle" aria-hidden="true">
-    <svg :width="glyph" :height="glyph" viewBox="0 0 24 24">
-      <path
-        v-for="(shape, index) in icon.shapes"
-        :key="index"
-        :d="shape.d"
-        :fill="shape.stroke ? 'none' : 'currentColor'"
-        :fill-rule="shape.evenOdd ? 'evenodd' : undefined"
-        :stroke="shape.stroke ? 'currentColor' : undefined"
-        :stroke-width="shape.stroke"
-        :stroke-linecap="shape.stroke ? lineCap(shape.cap) : undefined"
-        :stroke-linejoin="shape.stroke ? 'round' : undefined"
-      />
-    </svg>
+  <span class="module-icon" :class="variant" :style="tileStyle" aria-hidden="true">
+    <AppIcon :name="name" :size="glyph" />
   </span>
 </template>
 
@@ -65,7 +39,20 @@ const tileStyle = computed(() => {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 10px;
-  transition: transform 0.2s ease;
+}
+
+.module-icon.soft,
+.module-icon.solid {
+  border-radius: var(--radius-sm);
+}
+
+.module-icon.soft {
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+
+.module-icon.solid {
+  background: var(--brand-600);
+  color: var(--text-on-brand);
 }
 </style>
