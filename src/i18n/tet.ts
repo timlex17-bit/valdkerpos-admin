@@ -79,8 +79,8 @@ const tet = {
 
   loginPage: {
     language: 'Lian',
-    lightMode: '☀ Klaru',
-    darkMode: '🌙 Lakan',
+    lightMode: 'Klaru',
+    darkMode: 'Lakan',
     eyebrow: 'POS negósiu multi-tipu modernu',
     headline: 'Solusaun kompletu ba jere ita-nia negósiu.',
     description: 'Jere venda, stok, no relatóriu iha sistema ida de’it.',

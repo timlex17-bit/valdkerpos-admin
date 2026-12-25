@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from '@/components/icons/AppIcon.vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { clearModuleContract } from '@/services/moduleContract'
@@ -21,11 +22,7 @@ function logout() {
   <section class="no-access">
     <div class="no-access-card">
       <div class="no-access-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="34" height="34">
-          <path d="M7.6,10.4 V7.8 A4.4,4.4 0 0 1 16.4,7.8 V10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-          <path d="M6.4,10.4 H17.6 A1.6,1.6 0 0 1 19.2,12 V18.8 A1.6,1.6 0 0 1 17.6,20.4 H6.4 A1.6,1.6 0 0 1 4.8,18.8 V12 A1.6,1.6 0 0 1 6.4,10.4 Z" fill="none" stroke="currentColor" stroke-width="1.9" />
-          <path d="M12,14.2 V16.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
+        <AppIcon name="lock" :size="34" />
       </div>
       <h1>{{ t('access.noAccessTitle') }}</h1>
       <p>{{ t('access.noAccessBody') }}</p>
@@ -82,8 +79,8 @@ p {
   border-radius: 12px;
   padding: 12px 22px;
   background: var(--brand-gradient);
-  color: #fff;
-  font-weight: 700;
+  color: var(--text-on-brand);
+  font-weight: 600;
   cursor: pointer;
   box-shadow: var(--brand-shadow);
 }

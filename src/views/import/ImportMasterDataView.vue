@@ -33,11 +33,7 @@
     <section class="stats-grid">
       <article class="stat-card primary">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v12" />
-            <path d="M8 11l4 4 4-4" />
-            <path d="M4 21h16" />
-          </svg>
+          <AppIcon name="download" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('importPage.templateFormat') }}</p>
@@ -48,10 +44,7 @@
 
       <article class="stat-card success">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 12l2 2 4-4" />
-            <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
-          </svg>
+          <AppIcon name="check" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('importPage.validRows') }}</p>
@@ -62,11 +55,7 @@
 
       <article class="stat-card warning">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 9v4" />
-            <path d="M12 17h.01" />
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-          </svg>
+          <AppIcon name="low_stock_report" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('importPage.invalidRows') }}</p>
@@ -77,12 +66,7 @@
 
       <article class="stat-card info">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 3v18h18" />
-            <path d="M8 17v-6" />
-            <path d="M12 17V7" />
-            <path d="M16 17v-3" />
-          </svg>
+          <AppIcon name="sales_report" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('importPage.totalRows') }}</p>
@@ -150,10 +134,7 @@
           <div class="card-body">
             <div class="template-box">
               <div class="template-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 2v6h6" />
-                </svg>
+                <AppIcon name="reports" :size="24" />
               </div>
 
               <div class="template-content">
@@ -198,11 +179,7 @@
               @drop.prevent="handleDrop"
             >
               <div class="upload-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <path d="M7 10l5-5 5 5" />
-                  <path d="M12 15V5" />
-                </svg>
+                <AppIcon name="upload" :size="24" />
               </div>
 
               <h3>{{ uploading ? t('importPage.uploadingFile') : t('importPage.dropHere') }}</h3>
@@ -422,6 +399,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from '@/components/icons/AppIcon.vue'
 import { computed, ref } from 'vue'
 import api from '@/services/api'
 import { getApiErrorMessage } from '@/utils/apiError'
@@ -761,7 +739,7 @@ function showFlash(message: string) {
 <style scoped>
 .page {
   padding: 24px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   min-height: 100vh;
 }
 
@@ -783,13 +761,13 @@ function showFlash(message: string) {
 .page-title {
   margin: 0;
   font-size: 2rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 8px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 
@@ -799,12 +777,12 @@ function showFlash(message: string) {
   flex-wrap: wrap;
   gap: 8px;
   font-size: 0.92rem;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .breadcrumb .active {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .page-header__actions {
@@ -824,8 +802,8 @@ function showFlash(message: string) {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
@@ -836,15 +814,15 @@ function showFlash(message: string) {
 }
 
 .stat-card.success {
-  border-top: 4px solid #16a34a;
+  border-top: 4px solid var(--success-600);
 }
 
 .stat-card.warning {
-  border-top: 4px solid #f59e0b;
+  border-top: 4px solid var(--warning-600);
 }
 
 .stat-card.info {
-  border-top: 4px solid #0ea5e9;
+  border-top: 4px solid var(--info-600);
 }
 
 .stat-icon {
@@ -865,13 +843,13 @@ function showFlash(message: string) {
 }
 
 .stat-card.warning .stat-icon {
-  background: #fffbeb;
-  color: #f59e0b;
+  background: var(--warning-50);
+  color: var(--warning-600);
 }
 
 .stat-card.info .stat-icon {
-  background: #ecfeff;
-  color: #0891b2;
+  background: var(--info-50);
+  color: var(--info-600);
 }
 
 .stat-icon svg {
@@ -882,26 +860,26 @@ function showFlash(message: string) {
 .stat-label {
   margin: 0;
   font-size: 0.88rem;
-  font-weight: 700;
-  color: #64748b;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .stat-value {
   margin: 6px 0 4px;
   font-size: 1.25rem;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .stat-meta {
   margin: 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 0.92rem;
 }
 
 .stepper-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
@@ -934,15 +912,15 @@ function showFlash(message: string) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #e5e7eb;
-  color: #111827;
-  font-weight: 800;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  font-weight: 700;
   flex-shrink: 0;
 }
 
 .step-item.active .step-number {
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--text-on-brand);
 }
 
 .step-text {
@@ -951,19 +929,19 @@ function showFlash(message: string) {
 }
 
 .step-text strong {
-  color: #111827;
+  color: var(--text-primary);
   font-size: 0.95rem;
 }
 
 .step-text span {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.84rem;
 }
 
 .step-line {
   width: 42px;
   height: 2px;
-  background: #d1d5db;
+  background: var(--stroke-strong);
   flex-shrink: 0;
 }
 
@@ -981,8 +959,8 @@ function showFlash(message: string) {
 }
 
 .panel-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
   overflow: hidden;
@@ -990,7 +968,7 @@ function showFlash(message: string) {
 
 .card-header {
   padding: 22px 22px 18px;
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--stroke-soft);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -1001,12 +979,12 @@ function showFlash(message: string) {
 .card-header h2 {
   margin: 0;
   font-size: 1.2rem;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .card-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .card-body {
@@ -1019,8 +997,8 @@ function showFlash(message: string) {
   align-items: flex-start;
   padding: 20px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #f0fdf4, #f8fafc);
-  border: 1px solid #dcfce7;
+  background: var(--success-50);
+  border: 1px solid var(--success-50);
 }
 
 .template-icon,
@@ -1031,7 +1009,7 @@ function showFlash(message: string) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: var(--surface);
   color: var(--brand-600);
   box-shadow: 0 10px 18px rgba(15, 23, 42, 0.06);
   flex-shrink: 0;
@@ -1045,12 +1023,12 @@ function showFlash(message: string) {
 
 .template-content h3 {
   margin: 0 0 8px;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .template-content p {
   margin: 0 0 14px;
-  color: #6b7280;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -1069,24 +1047,24 @@ function showFlash(message: string) {
   padding: 0 12px;
   border-radius: 999px;
   background: rgba(22, 163, 74, 0.12);
-  color: #166534;
+  color: var(--success-700);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .upload-zone {
-  border: 2px dashed #cbd5e1;
+  border: 2px dashed var(--stroke-strong);
   border-radius: 20px;
   padding: 30px 24px;
-  background: #fcfdff;
+  background: var(--surface-subtle);
   text-align: center;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
 .upload-zone:hover {
-  border-color: #16a34a;
-  background: #f9fffb;
+  border-color: var(--success-600);
+  background: var(--surface-subtle);
 }
 
 .upload-zone--busy {
@@ -1096,12 +1074,12 @@ function showFlash(message: string) {
 
 .upload-zone h3 {
   margin: 14px 0 8px;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .upload-zone p {
   margin: 0 0 16px;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .upload-actions {
@@ -1113,13 +1091,13 @@ function showFlash(message: string) {
 
 .uploaded-file {
   margin-top: 16px;
-  color: #166534;
-  font-weight: 700;
+  color: var(--success-700);
+  font-weight: 600;
 }
 
 .uploaded-meta {
   margin-top: 8px;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.92rem;
 }
 
@@ -1133,31 +1111,31 @@ function showFlash(message: string) {
 .preview-card {
   padding: 18px;
   border-radius: 18px;
-  border: 1px solid #e5e7eb;
-  background: #f8fafc;
+  border: 1px solid var(--stroke);
+  background: var(--surface-subtle);
 }
 
 .preview-card.success {
-  background: #f0fdf4;
-  border-color: #dcfce7;
+  background: var(--success-50);
+  border-color: var(--success-50);
 }
 
 .preview-card.danger {
-  background: #fff1f2;
-  border-color: #fecdd3;
+  background: var(--danger-50);
+  border-color: var(--danger-50);
 }
 
 .preview-label {
   display: block;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 
 .preview-card strong {
   font-size: 1.25rem;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .table-wrap {
@@ -1174,31 +1152,31 @@ function showFlash(message: string) {
 .data-table thead th {
   text-align: left;
   padding: 18px 16px;
-  color: #1677ff;
+  color: var(--brand-600);
   font-size: 0.96rem;
-  font-weight: 800;
-  border-bottom: 1px solid #e5e7eb;
-  background: #fcfdff;
+  font-weight: 700;
+  border-bottom: 1px solid var(--stroke);
+  background: var(--surface-subtle);
 }
 
 .data-table tbody td {
   padding: 16px;
-  border-bottom: 1px solid #eef2f7;
-  color: #1f2937;
+  border-bottom: 1px solid var(--stroke-soft);
+  color: var(--text-primary);
 }
 
 .data-table tbody tr:hover {
-  background: #f9fbff;
+  background: var(--surface-subtle);
 }
 
 .empty-cell {
   text-align: center;
-  color: #6b7280;
+  color: var(--text-secondary);
   padding: 30px !important;
 }
 
 .danger-text {
-  color: #b91c1c;
+  color: var(--danger-600);
   font-weight: 600;
 }
 
@@ -1208,26 +1186,26 @@ function showFlash(message: string) {
   gap: 18px;
   padding: 20px;
   border-radius: 18px;
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
+  background: var(--surface-subtle);
+  border: 1px solid var(--stroke);
   flex-wrap: wrap;
 }
 
 .confirm-info h3 {
   margin: 0 0 8px;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .confirm-info p {
   margin: 0 0 12px;
-  color: #6b7280;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .confirm-list {
   margin: 0;
   padding-left: 18px;
-  color: #374151;
+  color: var(--text-body);
   line-height: 1.8;
 }
 
@@ -1254,20 +1232,20 @@ function showFlash(message: string) {
 .sheet-row {
   padding: 16px;
   border-radius: 16px;
-  border: 1px solid #e5e7eb;
-  background: #f8fafc;
+  border: 1px solid var(--stroke);
+  background: var(--surface-subtle);
 }
 
 .tip-item strong,
 .sheet-row span {
   display: block;
-  color: #111827;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .tip-item p,
 .sheet-row small {
-  color: #6b7280;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -1277,7 +1255,7 @@ function showFlash(message: string) {
   border-radius: 12px;
   padding: 0 18px;
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -1292,17 +1270,17 @@ function showFlash(message: string) {
 }
 
 .btn-light {
-  background: #f3f4f6;
-  color: #111827;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
 }
 
 .btn-light:hover:not(:disabled) {
-  background: #e5e7eb;
+  background: var(--surface-muted);
 }
 
 .btn-primary {
   background: var(--brand-600);
-  color: #fff;
+  color: var(--text-on-brand);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -1311,7 +1289,7 @@ function showFlash(message: string) {
 
 .btn-success {
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--text-on-brand);
 }
 
 .btn-success:hover:not(:disabled) {
@@ -1323,12 +1301,12 @@ function showFlash(message: string) {
   right: 22px;
   bottom: 22px;
   z-index: 1200;
-  background: #111827;
-  color: #fff;
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
   padding: 14px 18px;
   border-radius: 14px;
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .fade-enter-active,

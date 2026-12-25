@@ -379,8 +379,8 @@ onMounted(() => {
 .summary-card,
 .modal-card,
 .alert-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
 }
@@ -397,14 +397,14 @@ onMounted(() => {
 .page-title {
   margin: 0;
   font-size: 30px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 8px 0 0;
   font-size: 14px;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .breadcrumb,
@@ -419,25 +419,25 @@ onMounted(() => {
 
 .breadcrumb {
   margin-top: 14px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 13px;
 }
 
 .breadcrumb .active,
 .id-cell {
   color: var(--brand-600);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .alert-card {
   padding: 14px 16px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .alert-card.error {
-  color: #991b1b;
-  border-color: #fecaca;
-  background: #fef2f2;
+  color: var(--danger-700);
+  border-color: var(--danger-200);
+  background: var(--surface-subtle);
 }
 
 .summary-grid {
@@ -457,13 +457,13 @@ onMounted(() => {
 
 .summary-card p,
 .summary-card span {
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .summary-card h3 {
   margin-top: 10px;
   font-size: 30px;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .summary-card span {
@@ -473,15 +473,15 @@ onMounted(() => {
 }
 
 .summary-card.emerald {
-  border-top: 4px solid #16a34a;
+  border-top: 4px solid var(--success-600);
 }
 
 .summary-card.blue {
-  border-top: 4px solid #2563eb;
+  border-top: 4px solid var(--brand-600);
 }
 
 .summary-card.amber {
-  border-top: 4px solid #f59e0b;
+  border-top: 4px solid var(--warning-600);
 }
 
 .toolbar-card {
@@ -496,12 +496,12 @@ onMounted(() => {
 .filter-select,
 .form-input,
 .form-textarea {
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
   outline: none;
   font-size: 14px;
-  color: #0f172a;
-  background: #fff;
+  color: var(--text-primary);
+  background: var(--surface);
 }
 
 .search-input,
@@ -526,8 +526,8 @@ onMounted(() => {
 }
 
 .results-count {
-  color: #64748b;
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .table-card {
@@ -545,19 +545,19 @@ onMounted(() => {
 }
 
 .data-table th {
-  background: #f8fafc;
-  color: #475569;
+  background: var(--surface-subtle);
+  color: var(--text-body);
   text-align: left;
   padding: 14px 16px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .data-table td {
   padding: 16px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--stroke-soft);
   font-size: 14px;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .primary-cell {
@@ -568,7 +568,7 @@ onMounted(() => {
 
 .primary-cell span {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .status-badge {
@@ -578,40 +578,40 @@ onMounted(() => {
   justify-content: center;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--surface-subtle);
+  color: var(--text-body);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: capitalize;
 }
 
 .status-active,
 .status-completed {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .status-inactive {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-50);
+  color: var(--danger-700);
 }
 
 .status-pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-200);
+  color: var(--warning-700);
 }
 
 .empty-state {
   padding: 42px 16px !important;
   text-align: center;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .action-btn,
 .btn {
   border: none;
   border-radius: 12px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -620,13 +620,13 @@ onMounted(() => {
 }
 
 .action-btn.edit {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--brand-50);
+  color: var(--brand-900);
 }
 
 .action-btn.delete {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-50);
+  color: var(--danger-600);
 }
 
 .btn {
@@ -635,13 +635,13 @@ onMounted(() => {
 }
 
 .btn-light {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--surface-subtle);
+  color: var(--text-body);
 }
 
 .btn-primary {
   background: var(--brand-gradient);
-  color: white;
+  color: var(--text-on-brand);
 }
 
 .btn:disabled,
@@ -672,23 +672,23 @@ onMounted(() => {
   justify-content: space-between;
   gap: 14px;
   padding: 22px 24px 14px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--stroke);
 }
 
 .modal-header h2 {
   margin: 0;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .modal-header p {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .close-btn {
   border: none;
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--surface-subtle);
+  color: var(--text-body);
   width: 40px;
   height: 40px;
   border-radius: 12px;
@@ -710,8 +710,8 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 .full-width {

@@ -45,8 +45,8 @@ defineEmits<{ 'update:modelValue': [boolean] }>()
 
 .toggle-field-label {
   font-size: 14px;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 /* Same height and shape as a text field, so a row of fields lines up. */
@@ -56,11 +56,11 @@ defineEmits<{ 'update:modelValue': [boolean] }>()
   gap: 12px;
   min-height: 46px;
   padding: 0 14px;
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #fbfcff;
+  background: var(--surface-subtle);
   font-size: 14px;
-  color: #334155;
+  color: var(--text-body);
   cursor: pointer;
 }
 
@@ -82,7 +82,7 @@ defineEmits<{ 'update:modelValue': [boolean] }>()
   width: 40px;
   height: 22px;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: var(--stroke-strong);
   transition: background 0.2s ease;
 }
 
@@ -93,7 +93,7 @@ defineEmits<{ 'update:modelValue': [boolean] }>()
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
   transition: transform 0.2s ease;
 }

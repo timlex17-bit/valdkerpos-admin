@@ -339,8 +339,8 @@ onMounted(() => {
 .table-card,
 .summary-card,
 .alert-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 18px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
 }
@@ -356,13 +356,13 @@ onMounted(() => {
 .page-title {
   margin: 0;
   font-size: 28px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .breadcrumb,
@@ -378,12 +378,12 @@ onMounted(() => {
 .breadcrumb {
   margin-top: 10px;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
 }
 
 .breadcrumb .active {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .alert-card {
@@ -392,14 +392,14 @@ onMounted(() => {
 }
 
 .alert-card.error {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
+  background: var(--surface-subtle);
+  border-color: var(--danger-200);
+  color: var(--danger-600);
 }
 
 .alert-card.note {
-  background: #f8fafc;
-  color: #475569;
+  background: var(--surface-subtle);
+  color: var(--text-body);
   font-weight: 600;
 }
 
@@ -420,27 +420,27 @@ onMounted(() => {
 
 .summary-card p {
   margin: 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 13px;
 }
 
 .summary-card h3 {
   margin: 6px 0 0;
   font-size: 30px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .summary-card.emerald {
-  border-top: 3px solid #16a34a;
+  border-top: 3px solid var(--success-600);
 }
 
 .summary-card.blue {
-  border-top: 3px solid #2563eb;
+  border-top: 3px solid var(--brand-600);
 }
 
 .summary-card.amber {
-  border-top: 3px solid #f59e0b;
+  border-top: 3px solid var(--warning-600);
 }
 
 .toolbar-card {
@@ -454,12 +454,12 @@ onMounted(() => {
 .search-input,
 .form-input {
   min-height: 42px;
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--stroke);
   border-radius: 12px;
   padding: 0 12px;
   outline: none;
-  color: #0f172a;
-  background: #fff;
+  color: var(--text-primary);
+  background: var(--surface);
 }
 
 .search-input {
@@ -467,9 +467,9 @@ onMounted(() => {
 }
 
 .results-count {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .table-card {
@@ -483,13 +483,13 @@ onMounted(() => {
 .section-head h2 {
   margin: 0;
   font-size: 19px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .section-head p {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 13px;
 }
 
@@ -506,8 +506,8 @@ onMounted(() => {
   flex-direction: column;
   gap: 6px;
   font-size: 13px;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 .table-wrap {
@@ -526,14 +526,14 @@ onMounted(() => {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748b;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--stroke);
 }
 
 .data-table td {
   padding: 14px 16px;
-  border-bottom: 1px solid #f1f5f9;
-  color: #0f172a;
+  border-bottom: 1px solid var(--stroke-soft);
+  color: var(--text-primary);
 }
 
 .primary-cell {
@@ -543,23 +543,23 @@ onMounted(() => {
 }
 
 .primary-cell strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .money {
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* The "no waiter recorded" row is marked out rather than hidden - it is the
    one a restaurant owner most needs to notice. */
 .row-unassigned {
-  background: #fffbeb;
+  background: var(--warning-50);
 }
 
 .unassigned-note {
   font-size: 11px;
-  color: #92400e;
+  color: var(--warning-700);
   font-weight: 600;
 }
 
@@ -569,22 +569,22 @@ onMounted(() => {
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .status-pill.muted {
-  background: #f1f5f9;
-  color: #64748b;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
 }
 
 .status-pill.busy {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-200);
+  color: var(--warning-700);
 }
 
 .status-pill.idle {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .table-chips {
@@ -595,21 +595,21 @@ onMounted(() => {
 
 .chip {
   border-radius: 8px;
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--brand-50);
+  color: var(--brand-600);
   padding: 2px 8px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .muted-text {
-  color: #94a3b8;
+  color: var(--text-tertiary);
 }
 
 .empty-state {
   padding: 26px 16px;
   text-align: center;
-  color: #94a3b8;
+  color: var(--text-tertiary);
 }
 
 .btn {
@@ -618,7 +618,7 @@ onMounted(() => {
   border: none;
   border-radius: 12px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -629,13 +629,13 @@ onMounted(() => {
 
 .btn-primary {
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--text-on-brand);
 }
 
 .btn-light {
-  background: #fff;
-  border: 1px solid #dbe3ef;
-  color: #334155;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  color: var(--text-body);
 }
 
 @media (max-width: 768px) {

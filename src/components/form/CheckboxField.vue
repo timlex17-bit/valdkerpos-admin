@@ -34,7 +34,7 @@ defineEmits<{ 'update:modelValue': [boolean] }>()
   gap: 10px;
   font-size: 14px;
   line-height: 1.4;
-  color: #334155;
+  color: var(--text-body);
   cursor: pointer;
 }
 

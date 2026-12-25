@@ -579,9 +579,9 @@ onMounted(() => {
 <style scoped>
 .page {
   padding: 24px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   min-height: 100%;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .hero-card {
@@ -589,8 +589,8 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  background: linear-gradient(135deg, #ffffff, #f0fdf4);
-  border: 1px solid #dcfce7;
+  background: var(--surface);
+  border: 1px solid var(--success-50);
   border-radius: 24px;
   padding: 24px;
   margin-bottom: 20px;
@@ -600,23 +600,23 @@ onMounted(() => {
   display: inline-flex;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 10px;
 }
 
 .page-title {
   margin: 0;
   font-size: 32px;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 8px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   max-width: 640px;
   line-height: 1.6;
 }
@@ -632,14 +632,14 @@ onMounted(() => {
 .icon-btn {
   border: none;
   border-radius: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .primary-btn {
   background: var(--brand-gradient);
-  color: white;
+  color: var(--text-on-brand);
   padding: 12px 18px;
   display: inline-flex;
   align-items: center;
@@ -648,18 +648,18 @@ onMounted(() => {
 
 .primary-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(98, 4, 191, 0.25);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--brand-600) 25%, transparent);
 }
 
 .secondary-btn {
-  background: white;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background: var(--surface);
+  color: var(--success-700);
+  border: 1px solid var(--success-200);
   padding: 12px 18px;
 }
 
 .secondary-btn:hover {
-  background: #f0fdf4;
+  background: var(--success-50);
 }
 
 .stats-grid {
@@ -670,8 +670,8 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   padding: 18px;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
@@ -679,28 +679,28 @@ onMounted(() => {
 
 .stat-label {
   margin: 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .stat-value {
   margin: 10px 0 6px;
   font-size: 28px;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .stat-note {
   margin: 0;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 13px;
 }
 
 .toolbar-card,
 .table-card {
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 22px;
   padding: 18px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
@@ -732,13 +732,13 @@ onMounted(() => {
 .form-select,
 .form-textarea {
   width: 100%;
-  border: 1px solid #dbe4ee;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
   padding: 12px 14px;
   outline: none;
   font-size: 14px;
-  background: #fff;
-  color: #111827;
+  background: var(--surface);
+  color: var(--text-primary);
 }
 
 .search-input:focus,
@@ -747,7 +747,7 @@ onMounted(() => {
 .form-select:focus,
 .form-textarea:focus {
   border-color: var(--brand-600);
-  box-shadow: 0 0 0 4px rgba(98, 4, 191, 0.12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 12%, transparent);
 }
 
 .filter-select {
@@ -760,10 +760,10 @@ onMounted(() => {
   align-items: center;
   padding: 10px 14px;
   border-radius: 999px;
-  background: #f0fdf4;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .alert {
@@ -775,15 +775,15 @@ onMounted(() => {
 }
 
 .error-alert {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #b91c1c;
+  background: var(--surface-subtle);
+  border: 1px solid var(--danger-200);
+  color: var(--danger-600);
 }
 
 .success-alert {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #166534;
+  background: var(--success-50);
+  border: 1px solid var(--success-200);
+  color: var(--success-700);
 }
 
 .table-header {
@@ -796,12 +796,12 @@ onMounted(() => {
 .table-header h2 {
   margin: 0;
   font-size: 22px;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .table-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .table-wrap {
@@ -817,21 +817,21 @@ onMounted(() => {
 .data-table th {
   text-align: left;
   font-size: 13px;
-  color: #64748b;
-  font-weight: 800;
+  color: var(--text-secondary);
+  font-weight: 700;
   padding: 14px 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--stroke);
 }
 
 .data-table td {
   padding: 16px 12px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--stroke-soft);
   vertical-align: middle;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .data-table tbody tr:hover {
-  background: #fafafa;
+  background: var(--surface-subtle);
 }
 
 .main-cell {
@@ -841,13 +841,13 @@ onMounted(() => {
 }
 
 .cell-title {
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .cell-subtitle {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .type-badge,
@@ -857,37 +857,37 @@ onMounted(() => {
   border-radius: 999px;
   padding: 7px 12px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .type-badge.bank {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: var(--brand-50);
+  color: var(--brand-600);
 }
 
 .type-badge.ewallet {
-  background: #ede9fe;
-  color: #6d28d9;
+  background: var(--brand-50);
+  color: var(--brand-600);
 }
 
 .type-badge.qris {
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--warning-200);
+  color: var(--warning-600);
 }
 
 .status-badge.active {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .status-badge.inactive {
-  background: #f3f4f6;
-  color: #475569;
+  background: var(--surface-subtle);
+  color: var(--text-body);
 }
 
 .strong-money {
-  font-weight: 800;
-  color: #166534;
+  font-weight: 700;
+  color: var(--success-700);
 }
 
 .action-col {
@@ -906,13 +906,13 @@ onMounted(() => {
 }
 
 .icon-btn.edit {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--brand-50);
+  color: var(--brand-600);
 }
 
 .icon-btn.delete {
-  background: #fef2f2;
-  color: #dc2626;
+  background: var(--surface-subtle);
+  color: var(--danger-600);
 }
 
 .icon-btn:disabled,
@@ -924,7 +924,7 @@ onMounted(() => {
 
 .empty-row {
   text-align: center;
-  color: #64748b;
+  color: var(--text-secondary);
   padding: 32px !important;
 }
 
@@ -940,7 +940,7 @@ onMounted(() => {
 
 .modal-card {
   width: min(780px, 100%);
-  background: white;
+  background: var(--surface);
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 30px 60px rgba(15, 23, 42, 0.25);
@@ -952,7 +952,7 @@ onMounted(() => {
 }
 
 .modal-header {
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--stroke-soft);
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -961,12 +961,12 @@ onMounted(() => {
 .modal-header h3 {
   margin: 0;
   font-size: 24px;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .modal-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .close-btn {
@@ -974,8 +974,8 @@ onMounted(() => {
   height: 42px;
   border-radius: 12px;
   border: none;
-  background: #f8fafc;
-  color: #334155;
+  background: var(--surface-subtle);
+  color: var(--text-body);
   font-size: 24px;
   cursor: pointer;
 }
@@ -998,8 +998,8 @@ onMounted(() => {
 
 .field label {
   font-size: 13px;
-  font-weight: 800;
-  color: #334155;
+  font-weight: 700;
+  color: var(--text-body);
 }
 
 .field-full {
@@ -1027,7 +1027,7 @@ onMounted(() => {
 }
 
 .modal-footer {
-  border-top: 1px solid #eef2f7;
+  border-top: 1px solid var(--stroke-soft);
   display: flex;
   justify-content: flex-end;
   gap: 12px;

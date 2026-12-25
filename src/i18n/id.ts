@@ -79,8 +79,8 @@ const id = {
 
   loginPage: {
     language: 'Bahasa',
-    lightMode: '☀ Terang',
-    darkMode: '🌙 Gelap',
+    lightMode: 'Terang',
+    darkMode: 'Gelap',
     eyebrow: 'POS modern untuk berbagai jenis usaha',
     headline: 'Satu sistem lengkap untuk mengelola usaha Anda.',
     description: 'Kelola penjualan, stok, dan laporan dalam satu sistem.',

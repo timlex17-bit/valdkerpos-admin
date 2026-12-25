@@ -5,6 +5,7 @@ import { adminMenuGroups, type MenuGroupConfig } from '@/utils/adminMenu'
 import { canShowModule, getVisibleMenuItems } from '@/utils/moduleVisibility'
 import type { PermissionUser } from '@/utils/menuPermissions'
 import ModuleIcon from '@/components/icons/ModuleIcon.vue'
+import AppIcon from '@/components/icons/AppIcon.vue'
 import { translatedGroupLabel, translatedModuleLabel } from '@/utils/menuLabels'
 
 type Shop = {
@@ -17,6 +18,7 @@ type OpenGroups = Record<string, boolean>
 interface Props {
   isCollapsed: boolean
   isMobileOpen: boolean
+  /** Kept for the layout API; colours now follow <html data-theme>. */
   isDark: boolean
   openGroups: OpenGroups
   stockAlertCount: number
@@ -42,7 +44,6 @@ const { t, te } = useI18n()
 const {
   isCollapsed,
   isMobileOpen,
-  isDark,
   openGroups,
   stockAlertCount,
   pendingOrderCount,
@@ -102,14 +103,13 @@ const handleShopChange = (event: Event) => {
     :class="{
       collapsed: isCollapsed,
       mobileOpen: isMobileOpen,
-      dark: isDark,
     }"
     :aria-label="t('menu.navigation')"
   >
     <div class="brand-box">
       <div class="brand-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22">
-          <path d="M4.2,5.2 L12,19.4 L19.8,5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path d="M4.2,5.2 L12,19.4 L19.8,5.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
 
@@ -124,20 +124,23 @@ const handleShopChange = (event: Event) => {
 
     <div v-if="!isCollapsed && showShopSwitcher" class="shop-switcher">
       <label class="shop-label" for="sidebar-shop">{{ t('shop') }}</label>
-      <select
-        id="sidebar-shop"
-        class="shop-select"
-        :value="safeCurrentShop?.id ?? ''"
-        @change="handleShopChange"
-      >
-        <option
-          v-for="shop in safeShops"
-          :key="String(shop.id)"
-          :value="shop.id"
+      <div class="shop-select-wrap">
+        <select
+          id="sidebar-shop"
+          class="shop-select"
+          :value="safeCurrentShop?.id ?? ''"
+          @change="handleShopChange"
         >
-          {{ shop.name }}
-        </option>
-      </select>
+          <option
+            v-for="shop in safeShops"
+            :key="String(shop.id)"
+            :value="shop.id"
+          >
+            {{ shop.name }}
+          </option>
+        </select>
+        <AppIcon name="chevron_down" :size="14" class="shop-caret" />
+      </div>
     </div>
 
     <nav class="menu">
@@ -148,7 +151,7 @@ const handleShopChange = (event: Event) => {
         :title="isCollapsed ? t('menu.dashboard') : undefined"
         @click="emit('close-mobile')"
       >
-        <ModuleIcon module="dashboard" :size="34" />
+        <ModuleIcon module="dashboard" :size="20" variant="plain" />
         <span v-if="!isCollapsed" class="menu-text">{{ t('menu.dashboard') }}</span>
       </RouterLink>
 
@@ -165,9 +168,7 @@ const handleShopChange = (event: Event) => {
           @click="emit('toggle-group', group.key)"
         >
           <span>{{ menuLabel(group.key, group.label) }}</span>
-          <svg class="chevron" :class="{ open: openGroups[group.key] }" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path d="M6,9 L12,15 L18,9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <AppIcon name="chevron_down" :size="12" class="chevron" :class="{ open: openGroups[group.key] }" />
         </button>
         <div v-else class="group-divider" aria-hidden="true"></div>
 
@@ -180,7 +181,7 @@ const handleShopChange = (event: Event) => {
             :title="isCollapsed ? itemLabel(item.key, item.label) : undefined"
             @click="emit('close-mobile')"
           >
-            <ModuleIcon :module="item.key" :size="30" />
+            <ModuleIcon :module="item.key" :size="20" variant="plain" />
             <span v-if="!isCollapsed" class="menu-text">{{ itemLabel(item.key, item.label) }}</span>
             <span
               v-if="menuBadge(item.key) > 0"
@@ -201,9 +202,7 @@ const handleShopChange = (event: Event) => {
       :title="isCollapsed ? t('menu.expandSidebar') : t('menu.collapseSidebar')"
       @click="emit('toggle-collapse')"
     >
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" :class="{ flipped: isCollapsed }">
-        <path d="M15,6 L9,12 L15,18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
+      <AppIcon name="chevron_left" :size="16" :class="{ flipped: isCollapsed }" class="collapse-icon" />
       <span v-if="!isCollapsed">{{ t('menu.collapseSidebar') }}</span>
     </button>
   </aside>
@@ -213,62 +212,55 @@ const handleShopChange = (event: Event) => {
 
 <style scoped>
 .sidebar {
-  width: 276px;
-  min-width: 276px;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  color: var(--text-primary);
-  padding: 16px 12px 12px;
-  border-right: 1px solid var(--stroke-soft);
-  overflow-y: auto;
   position: sticky;
   top: 0;
-  height: 100vh;
   z-index: 30;
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px 12px;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text-primary);
+  border-right: 1px solid var(--stroke-soft);
   transition: width 0.25s ease, min-width 0.25s ease, transform 0.25s ease;
   scrollbar-width: thin;
-}
-
-.sidebar.dark {
-  background: #0f0a1a;
-  color: #f4f0fb;
-  border-right-color: rgba(255, 255, 255, 0.06);
+  scrollbar-color: var(--stroke) transparent;
 }
 
 .sidebar.collapsed {
-  width: 78px;
-  min-width: 78px;
+  width: 72px;
+  min-width: 72px;
 }
 
 /* ---------- brand */
 .brand-box {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
-  margin-bottom: 14px;
-  border-radius: 16px;
-  background: var(--brand-gradient);
-  color: #fff;
-  box-shadow: var(--brand-shadow);
+  gap: 10px;
+  padding: 4px 8px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--stroke-soft);
 }
 
 .sidebar.collapsed .brand-box {
   justify-content: center;
-  padding: 10px 0;
+  padding: 4px 0 16px;
 }
 
 .brand-icon {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  border-radius: 10px;
+  background: var(--brand-600);
+  color: var(--text-on-brand);
+  box-shadow: var(--brand-shadow);
 }
 
 /* Without this the name cannot shrink inside the flex row, so a long one
@@ -279,9 +271,10 @@ const handleShopChange = (event: Event) => {
 
 .logo {
   margin: 0;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
   /* Shop names are written by their owners and can be long; the full name is
      on the element's title attribute. */
   overflow: hidden;
@@ -292,51 +285,62 @@ const handleShopChange = (event: Event) => {
 .brand-subtitle {
   margin: 1px 0 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-tertiary);
 }
 
 /* ---------- shop */
 .shop-switcher {
-  margin: 0 4px 14px;
+  margin: 4px 4px 12px;
 }
 
 .shop-label {
   display: block;
   margin-bottom: 6px;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-tertiary);
 }
 
+.shop-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
 .shop-select {
   width: 100%;
+  height: 38px;
+  padding: 0 32px 0 12px;
   border: 1px solid var(--stroke);
-  border-radius: 12px;
-  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
   font-size: 14px;
   outline: none;
-  background: var(--surface-subtle);
-  color: var(--text-primary);
+  appearance: none;
+  -webkit-appearance: none;
 }
 
-.shop-select:focus {
+.shop-select:focus-visible {
   border-color: var(--brand-600);
-  box-shadow: 0 0 0 3px rgba(98, 4, 191, 0.12);
+  box-shadow: var(--focus-ring);
 }
 
-.sidebar.dark .shop-select {
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.1);
+.shop-caret {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+  color: var(--text-tertiary);
 }
 
 /* ---------- menu */
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
   flex: 1;
 }
 
@@ -350,31 +354,22 @@ const handleShopChange = (event: Event) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 6px;
-  padding: 8px 10px;
+  margin-top: 12px;
+  padding: 6px 10px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-tertiary);
+  font: inherit;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .group-toggle:hover {
-  color: var(--brand-600);
-  background: var(--brand-25);
-}
-
-.sidebar.dark .group-toggle {
-  color: #8f86a3;
-}
-
-.sidebar.dark .group-toggle:hover {
-  color: #d7b3fa;
-  background: rgba(98, 4, 191, 0.14);
+  color: var(--text-secondary);
 }
 
 .chevron {
@@ -388,12 +383,8 @@ const handleShopChange = (event: Event) => {
 
 .group-divider {
   height: 1px;
-  margin: 8px 14px;
+  margin: 10px 12px;
   background: var(--stroke-soft);
-}
-
-.sidebar.dark .group-divider {
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .group-items {
@@ -406,62 +397,40 @@ const handleShopChange = (event: Event) => {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 7px 10px;
-  border-radius: 12px;
-  color: #334155;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .sidebar.collapsed .menu-link {
   justify-content: center;
-  padding: 7px 0;
+  padding: 0;
 }
 
 .menu-link:hover {
-  background: var(--surface-subtle);
+  background: var(--surface-muted);
   color: var(--text-primary);
 }
 
-.menu-link:hover :deep(.module-icon) {
-  transform: scale(1.06);
+.menu-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .menu-link.router-link-active {
   background: var(--brand-50);
   color: var(--brand-700);
+  font-weight: 600;
 }
 
-.menu-link.router-link-active::before {
-  content: '';
-  position: absolute;
-  left: -12px;
-  top: 8px;
-  bottom: 8px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: var(--brand-600);
-}
-
-.sidebar.dark .menu-link {
-  color: #d9d3e6;
-}
-
-.sidebar.dark .menu-link:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: #fff;
-}
-
-.sidebar.dark .menu-link.router-link-active {
-  background: rgba(98, 4, 191, 0.24);
-  color: #fff;
-}
-
-.dashboard-link {
-  margin-bottom: 2px;
+.menu-link.router-link-active :deep(.module-icon) {
+  color: var(--brand-600);
 }
 
 .menu-text {
@@ -473,21 +442,21 @@ const handleShopChange = (event: Event) => {
 
 .menu-badge {
   margin-left: auto;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 7px;
-  border-radius: 999px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 999px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .sidebar.collapsed .menu-badge {
   position: absolute;
   top: 2px;
-  right: 10px;
+  right: 8px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
@@ -495,13 +464,13 @@ const handleShopChange = (event: Event) => {
 }
 
 .menu-badge.success {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .menu-badge.warning {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--warning-50);
+  color: var(--warning-700);
 }
 
 /* ---------- collapse */
@@ -510,42 +479,36 @@ const handleShopChange = (event: Event) => {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  height: 38px;
   margin-top: 12px;
-  padding: 10px;
-  border: 1px solid var(--stroke-soft);
-  border-radius: 12px;
-  background: var(--surface-subtle);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   color: var(--text-secondary);
+  font: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .collapse-toggle:hover {
-  color: var(--brand-600);
-  border-color: var(--brand-100);
-  background: var(--brand-25);
+  background: var(--surface-muted);
+  color: var(--text-primary);
 }
 
-.collapse-toggle svg {
+.collapse-icon {
   transition: transform 0.2s ease;
 }
 
-.collapse-toggle svg.flipped {
+.collapse-icon.flipped {
   transform: rotate(180deg);
-}
-
-.sidebar.dark .collapse-toggle {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #b9b0cc;
 }
 
 .sidebar-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 10, 26, 0.45);
   z-index: 20;
+  background: var(--overlay);
 }
 
 @media (max-width: 1024px) {
@@ -554,7 +517,7 @@ const handleShopChange = (event: Event) => {
     left: 0;
     top: 0;
     transform: translateX(-100%);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--shadow-md);
   }
 
   .sidebar.mobileOpen {

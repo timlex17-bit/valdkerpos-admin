@@ -377,8 +377,8 @@ onUnmounted(() => {
 .page-header,
 .summary-card,
 .alert-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 18px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
 }
@@ -395,13 +395,13 @@ onUnmounted(() => {
 .page-title {
   margin: 0;
   font-size: 30px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .breadcrumb,
@@ -415,34 +415,34 @@ onUnmounted(() => {
 .breadcrumb {
   margin-top: 10px;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
 }
 
 .breadcrumb .active {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .live-pill {
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .live-pill.on {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .live-pill.off {
-  background: #f1f5f9;
-  color: #64748b;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
 }
 
 .updated-at {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
@@ -453,15 +453,15 @@ onUnmounted(() => {
 }
 
 .alert-card.error {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
+  background: var(--surface-subtle);
+  border-color: var(--danger-200);
+  color: var(--danger-600);
 }
 
 .alert-card.warn {
-  background: #fffbeb;
-  border-color: #fde68a;
-  color: #92400e;
+  background: var(--warning-50);
+  border-color: var(--warning-200);
+  color: var(--warning-700);
 }
 
 .summary-grid {
@@ -476,7 +476,7 @@ onUnmounted(() => {
 
 .summary-card p {
   margin: 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
 }
@@ -484,8 +484,8 @@ onUnmounted(() => {
 .summary-card h3 {
   margin: 6px 0 0;
   font-size: 32px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .board-message {
@@ -493,10 +493,10 @@ onUnmounted(() => {
   padding: 40px 20px;
   text-align: center;
   font-size: 20px;
-  font-weight: 700;
-  color: #94a3b8;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 18px;
 }
 
@@ -508,23 +508,23 @@ onUnmounted(() => {
 }
 
 .column {
-  background: #f1f5f9;
+  background: var(--surface-subtle);
   border-radius: 18px;
   padding: 14px;
   min-height: 180px;
-  border-top: 6px solid #94a3b8;
+  border-top: 6px solid var(--text-tertiary);
 }
 
 .column.pending {
-  border-top-color: #dc2626;
+  border-top-color: var(--danger-600);
 }
 
 .column.preparing {
-  border-top-color: #d97706;
+  border-top-color: var(--warning-600);
 }
 
 .column.ready {
-  border-top-color: #16a34a;
+  border-top-color: var(--success-600);
 }
 
 .column-head {
@@ -538,33 +538,33 @@ onUnmounted(() => {
 .column-head h2 {
   margin: 0;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .column-count {
   min-width: 34px;
   text-align: center;
   border-radius: 999px;
-  background: #0f172a;
-  color: #fff;
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 2px 10px;
 }
 
 .column-empty {
   margin: 0;
   padding: 18px 4px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-weight: 600;
 }
 
 .order-card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 14px;
   padding: 12px 14px;
   margin-bottom: 12px;
@@ -579,26 +579,26 @@ onUnmounted(() => {
 
 .order-table {
   font-size: 24px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
   line-height: 1.1;
 }
 
 .order-invoice {
   font-size: 11px;
-  color: #94a3b8;
-  font-weight: 700;
+  color: var(--text-tertiary);
+  font-weight: 600;
 }
 
 .order-waiter {
   margin: 2px 0 10px;
   font-size: 13px;
-  font-weight: 700;
-  color: #475569;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 .kitchen-item {
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed var(--stroke);
   padding-top: 10px;
   margin-top: 10px;
 }
@@ -617,33 +617,33 @@ onUnmounted(() => {
 
 .item-qty {
   font-size: 22px;
-  font-weight: 800;
-  color: #16a34a;
+  font-weight: 700;
+  color: var(--success-600);
 }
 
 .item-name {
   font-size: 20px;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 600;
+  color: var(--text-primary);
   line-height: 1.2;
 }
 
 .item-age {
   margin: 4px 0 10px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .age-ok {
-  color: #16a34a;
+  color: var(--success-600);
 }
 
 .age-warn {
-  color: #d97706;
+  color: var(--warning-600);
 }
 
 .age-late {
-  color: #dc2626;
+  color: var(--danger-600);
 }
 
 .item-actions {
@@ -658,7 +658,7 @@ onUnmounted(() => {
   border: none;
   border-radius: 12px;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -668,23 +668,23 @@ onUnmounted(() => {
 }
 
 .btn-light {
-  background: #fff;
-  border: 1px solid #dbe3ef;
-  color: #334155;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  color: var(--text-body);
   min-height: 40px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .btn-advance {
-  background: #16a34a;
-  color: #fff;
+  background: var(--success-600);
+  color: var(--text-on-brand);
 }
 
 .btn-cancel {
-  background: #fff;
-  border: 2px solid #fca5a5;
-  color: #b91c1c;
+  background: var(--surface);
+  border: 2px solid var(--danger-200);
+  color: var(--danger-600);
 }
 
 @media (max-width: 1100px) {

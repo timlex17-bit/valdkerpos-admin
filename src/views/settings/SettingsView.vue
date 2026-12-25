@@ -636,8 +636,8 @@ onMounted(() => {
 .page-header,
 .settings-card,
 .alert-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
 }
@@ -654,13 +654,13 @@ onMounted(() => {
 .page-title {
   margin: 0;
   font-size: 30px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 8px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .settings-card {
@@ -677,50 +677,50 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 .form-input {
   min-height: 46px;
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
   padding: 0 14px;
   outline: none;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .form-input:focus {
   border-color: var(--brand-600);
-  box-shadow: 0 0 0 4px rgba(98, 4, 191, 0.12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 12%, transparent);
 }
 
 .alert-card {
   padding: 14px 16px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .alert-card.warning {
-  background: #fffbeb;
-  border-color: #fde68a;
-  color: #92400e;
+  background: var(--warning-50);
+  border-color: var(--warning-200);
+  color: var(--warning-700);
 }
 
 .alert-card.success {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-  color: #166534;
+  background: var(--success-50);
+  border-color: var(--success-200);
+  color: var(--success-700);
 }
 
 .alert-card.muted {
-  background: #f8fafc;
-  color: #64748b;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
 }
 
 .alert-card.error {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
+  background: var(--surface-subtle);
+  border-color: var(--danger-200);
+  color: var(--danger-600);
 }
 
 .inline-alert {
@@ -741,19 +741,19 @@ onMounted(() => {
 .card-head h2 {
   margin: 0;
   font-size: 20px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .card-head p {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
 .form-hint.danger {
-  color: #b91c1c;
-  font-weight: 700;
+  color: var(--danger-600);
+  font-weight: 600;
   opacity: 1;
 }
 
@@ -777,60 +777,60 @@ onMounted(() => {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
   flex-wrap: wrap;
 }
 
 .session-row.current {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
+  border-color: var(--success-200);
+  background: var(--success-50);
 }
 
 .session-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .session-title .unlabelled {
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-style: italic;
   font-weight: 600;
 }
 
 .session-badge {
   border-radius: 999px;
-  background: #16a34a;
-  color: #fff;
+  background: var(--success-600);
+  color: var(--text-on-brand);
   padding: 2px 9px;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .session-meta {
   margin-top: 4px;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.82rem;
 }
 
 .session-note {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.82rem;
   font-weight: 600;
 }
 
 .btn-ghost {
-  background: #fff;
-  border: 1px solid #dbe3ef;
-  color: #334155;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  color: var(--text-body);
 }
 
 .btn-danger {
-  background: #dc2626;
-  color: #fff;
+  background: var(--danger-600);
+  color: var(--text-on-brand);
 }
 
 .modal-overlay {
@@ -845,7 +845,7 @@ onMounted(() => {
 }
 
 .modal-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 20px;
   padding: 24px;
   width: min(560px, 100%);
@@ -857,39 +857,39 @@ onMounted(() => {
 .modal-card h2 {
   margin: 0 0 16px;
   font-size: 22px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .confirm-block {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
   padding: 14px 16px;
   margin-bottom: 14px;
 }
 
 .confirm-block.danger {
-  border-color: #fecaca;
-  background: #fef2f2;
+  border-color: var(--danger-200);
+  background: var(--surface-subtle);
 }
 
 .confirm-block h3 {
   margin: 0 0 8px;
   font-size: 15px;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .confirm-block p {
   margin: 0 0 8px;
-  color: #334155;
+  color: var(--text-body);
 }
 
 .confirm-block code {
   background: rgba(127, 127, 127, 0.14);
   border-radius: 6px;
   padding: 2px 6px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .confirm-note {
@@ -901,8 +901,8 @@ onMounted(() => {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-weight: 700;
-  color: #7f1d1d;
+  font-weight: 600;
+  color: var(--danger-700);
   cursor: pointer;
 }
 
@@ -919,7 +919,7 @@ onMounted(() => {
   border: none;
   border-radius: 14px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -930,7 +930,7 @@ onMounted(() => {
 
 .btn-primary {
   background: var(--brand-gradient);
-  color: white;
+  color: var(--text-on-brand);
 }
 
 @media (max-width: 992px) {

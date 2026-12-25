@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import AppTopbar from '@/components/layout/AppTopbar.vue'
+import AppIcon from '@/components/icons/AppIcon.vue'
 import { loadModuleContract } from '@/services/moduleContract'
+import { applyTheme, THEME_STORAGE_KEY } from '@/utils/theme'
 
 type Shop = {
   id: string | number
@@ -84,7 +86,8 @@ const openGroups = ref({
 
 const isCollapsed = ref(false)
 const isMobileOpen = ref(false)
-const isDark = ref(false)
+const isDark = ref(localStorage.getItem(THEME_STORAGE_KEY) === 'true')
+watchEffect(() => applyTheme(isDark.value))
 const profileOpen = ref(false)
 
 const stockAlertCount = ref(0)
@@ -204,7 +207,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="admin-layout" :class="{ dark: isDark }">
+  <div class="admin-layout">
     <AppSidebar
       :is-collapsed="isCollapsed"
       :is-mobile-open="isMobileOpen"
@@ -234,9 +237,11 @@ onMounted(() => {
 
       <section class="page-content">
         <div v-if="accessNotice" class="access-notice" role="status">
-          <span class="access-notice-icon" aria-hidden="true">!</span>
+          <AppIcon name="info" :size="18" class="access-notice-icon" />
           <span>{{ accessNotice }}</span>
-          <button type="button" class="access-notice-close" :aria-label="t('common.close')" @click="accessNotice = ''">×</button>
+          <button type="button" class="access-notice-close" :aria-label="t('common.close')" @click="accessNotice = ''">
+            <AppIcon name="close" :size="16" />
+          </button>
         </div>
         <router-view />
       </section>
@@ -248,13 +253,8 @@ onMounted(() => {
 .admin-layout {
   display: flex;
   min-height: 100vh;
-  background: #f8fafc;
-  color: #111827;
-}
-
-.admin-layout.dark {
-  background: #020617;
-  color: #f8fafc;
+  background: var(--app-bg);
+  color: var(--text-primary);
 }
 
 .main-content {
@@ -266,7 +266,10 @@ onMounted(() => {
 
 .page-content {
   flex: 1;
-  padding: 24px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px;
 }
 
 .access-notice {
@@ -274,45 +277,37 @@ onMounted(() => {
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  padding: 12px 16px;
-  border-radius: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
   background: var(--brand-50);
-  border: 1px solid var(--brand-100);
-  color: var(--brand-900);
-  font-weight: 600;
+  border: 1px solid var(--brand-200);
+  color: var(--brand-700);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .access-notice-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 999px;
-  background: var(--brand-600);
-  color: #fff;
-  font-weight: 800;
-  flex-shrink: 0;
+  color: var(--brand-600);
 }
 
 .access-notice-close {
   margin-left: auto;
+  display: inline-flex;
+  padding: 4px;
   border: none;
+  border-radius: 6px;
   background: transparent;
   color: inherit;
-  font-size: 20px;
   cursor: pointer;
 }
 
-.admin-layout.dark .access-notice {
-  background: rgba(98, 4, 191, 0.18);
-  border-color: rgba(155, 77, 232, 0.35);
-  color: #ebd9fd;
+.access-notice-close:hover {
+  background: var(--brand-100);
 }
 
 @media (max-width: 1024px) {
   .page-content {
-    padding: 18px;
+    padding: 20px 16px;
   }
 }
 </style>

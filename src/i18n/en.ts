@@ -79,8 +79,8 @@ const en = {
 
   loginPage: {
     language: 'Language',
-    lightMode: '☀ Light',
-    darkMode: '🌙 Dark',
+    lightMode: 'Light',
+    darkMode: 'Dark',
     eyebrow: 'Modern multi-business POS',
     headline: 'One complete system to run your business.',
     description: 'Manage sales, stock and reports in a single system.',

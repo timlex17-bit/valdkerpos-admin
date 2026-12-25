@@ -1079,7 +1079,7 @@ onMounted(() => {
 <style scoped>
 .products-page {
   padding: 24px;
-  background: #f6f8fb;
+  background: var(--surface-subtle);
   min-height: 100vh;
 }
 
@@ -1090,10 +1090,10 @@ onMounted(() => {
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 16px;
   padding: 22px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
@@ -1109,14 +1109,14 @@ onMounted(() => {
 .page-title {
   margin: 0;
   font-size: 28px;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
   line-height: 1.1;
 }
 
 .page-subtitle {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -1128,12 +1128,12 @@ onMounted(() => {
   gap: 8px;
   margin-top: 6px;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
 }
 
 .breadcrumb .current {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .sep {
@@ -1152,7 +1152,7 @@ onMounted(() => {
   border-radius: 10px;
   padding: 10px 16px;
   border: none;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
   display: inline-flex;
@@ -1163,7 +1163,7 @@ onMounted(() => {
 
 .btn-primary {
   background: var(--brand-600);
-  color: #ffffff;
+  color: var(--text-on-brand);
 }
 
 .btn-primary:hover {
@@ -1171,24 +1171,24 @@ onMounted(() => {
 }
 
 .btn-light {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--surface-subtle);
+  color: var(--text-body);
 }
 
 .btn-warning {
-  background: #f59e0b;
-  color: #ffffff;
+  background: var(--warning-600);
+  color: var(--text-on-brand);
 }
 
 .btn-danger {
-  background: #ef4444;
-  color: #ffffff;
+  background: var(--danger-600);
+  color: var(--text-on-brand);
 }
 
 .btn-outline {
-  background: #ffffff;
-  color: #1d4ed8;
-  border: 1px solid #cbd5e1;
+  background: var(--surface);
+  color: var(--brand-600);
+  border: 1px solid var(--stroke-strong);
 }
 
 .btn-sm {
@@ -1213,29 +1213,29 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: #ffffff;
+  background: var(--surface);
   padding: 18px;
   border-radius: 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
 }
 
 .stat-label {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 13px;
   margin-bottom: 8px;
 }
 
 .stat-value {
   font-size: 26px;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-top: 6px;
   line-height: 1.1;
 }
 
 .stat-note {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   margin-top: 8px;
   line-height: 1.5;
 }
@@ -1244,20 +1244,20 @@ onMounted(() => {
 
 .alert-error {
   margin-bottom: 20px;
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--danger-50);
+  color: var(--danger-600);
   padding: 14px 16px;
   border-radius: 14px;
   font-weight: 600;
-  border: 1px solid #fecaca;
+  border: 1px solid var(--danger-200);
 }
 
 /* TOOLBAR */
 
 .toolbar-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   padding: 18px;
   margin-bottom: 20px;
 }
@@ -1294,11 +1294,11 @@ onMounted(() => {
   width: 100%;
   height: 48px;
   border-radius: 14px;
-  border: 1px solid #dbe3ef;
-  background: #f9fbff;
+  border: 1px solid var(--stroke);
+  background: var(--surface-subtle);
   padding: 0 16px 0 44px;
   font-size: 14px;
-  color: #111827;
+  color: var(--text-primary);
   outline: none;
   transition: 0.2s ease;
 }
@@ -1309,8 +1309,8 @@ onMounted(() => {
 .form-group textarea:focus,
 .form-group select:focus {
   border-color: var(--brand-600);
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(98, 4, 191, 0.12);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 12%, transparent);
 }
 
 .search-icon {
@@ -1318,7 +1318,7 @@ onMounted(() => {
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 15px;
 }
 
@@ -1326,11 +1326,11 @@ onMounted(() => {
   width: 100%;
   height: 48px;
   border-radius: 14px;
-  border: 1px solid #dbe3ef;
-  background: #ffffff;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
   padding: 0 14px;
   font-size: 14px;
-  color: #162033;
+  color: var(--text-primary);
   outline: none;
   transition: 0.2s ease;
 }
@@ -1338,27 +1338,27 @@ onMounted(() => {
 /* TABLE */
 
 .table-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   overflow: hidden;
 }
 
 .table-header {
   padding: 18px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--stroke);
 }
 
 .table-header h2 {
   margin: 0;
   font-size: 20px;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .table-header p {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -1380,31 +1380,31 @@ onMounted(() => {
 .product-table td {
   padding: 16px;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--stroke);
   vertical-align: middle;
 }
 
 .product-table th {
   font-size: 13px;
-  color: #334155;
-  font-weight: 800;
-  background: #f8fafc;
+  color: var(--text-body);
+  font-weight: 700;
+  background: var(--surface-subtle);
   white-space: nowrap;
 }
 
 .product-table td {
-  color: #1f2937;
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 500;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .product-table tbody tr:hover {
-  background: #f8fbff;
+  background: var(--surface-subtle);
 }
 
 .product-table tbody tr:hover td {
-  background: #f8fbff;
+  background: var(--surface-subtle);
 }
 
 /* FIX FADED TEXT */
@@ -1414,7 +1414,7 @@ onMounted(() => {
 .product-table td:nth-child(5),
 .product-table td:nth-child(6),
 .product-table td:nth-child(8) {
-  color: #111827;
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -1440,49 +1440,49 @@ onMounted(() => {
   height: 44px;
   border-radius: 10px;
   object-fit: cover;
-  background: #e2e8f0;
-  border: 1px solid #dbe3ef;
+  background: var(--surface-muted);
+  border: 1px solid var(--stroke);
 }
 
 .product-thumb-placeholder {
   display: grid;
   place-items: center;
-  background: #22c55e;
-  color: #ffffff;
-  font-weight: 700;
+  background: var(--success-600);
+  color: var(--text-on-brand);
+  font-weight: 600;
   font-size: 13px;
 }
 
 .product-name {
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--text-primary);
   line-height: 1.4;
 }
 
 .product-sub {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
   margin-top: 3px;
   line-height: 1.45;
 }
 
 .price-cell {
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
 .supplier-cell {
   font-weight: 600;
-  color: #334155;
+  color: var(--text-body);
 }
 
 .id-badge {
-  background: #eef2ff;
-  color: #4338ca;
+  background: var(--brand-50);
+  color: var(--brand-600);
   padding: 4px 10px;
   border-radius: 20px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 12px;
   display: inline-flex;
   align-items: center;
@@ -1497,28 +1497,28 @@ onMounted(() => {
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .stock-ok {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .stock-low {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-50);
+  color: var(--danger-700);
 }
 
 .status-active {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .status-inactive {
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--surface-subtle);
+  color: var(--text-body);
 }
 
 .row-actions {
@@ -1535,14 +1535,14 @@ onMounted(() => {
 .empty-cell {
   text-align: center !important;
   padding: 30px !important;
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
 .loading-box {
   text-align: center;
   padding: 18px;
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
@@ -1553,9 +1553,9 @@ onMounted(() => {
 }
 
 .mobile-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   padding: 16px;
   margin: 14px;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
@@ -1580,13 +1580,13 @@ onMounted(() => {
   flex-direction: column;
   gap: 4px;
   font-size: 14px;
-  color: #334155;
+  color: var(--text-body);
   min-width: 0;
 }
 
 .info-item .label {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1594,12 +1594,12 @@ onMounted(() => {
 .info-item .value {
   word-break: break-word;
   line-height: 1.5;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .info-item .value.strong {
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .info-item.full {
@@ -1619,7 +1619,7 @@ onMounted(() => {
 
 .mobile-empty {
   text-align: center;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   padding: 24px 0;
 }
 
@@ -1639,7 +1639,7 @@ onMounted(() => {
 .modal-card {
   width: 100%;
   max-width: 760px;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 24px;
   box-shadow: 0 20px 60px rgba(15, 23, 42, 0.24);
   overflow: hidden;
@@ -1654,7 +1654,7 @@ onMounted(() => {
 
 .modal-header {
   padding: 20px 24px;
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--stroke-soft);
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -1665,12 +1665,12 @@ onMounted(() => {
 .modal-header h3 {
   margin: 0;
   font-size: 22px;
-  color: #162033;
+  color: var(--text-primary);
 }
 
 .modal-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -1680,8 +1680,8 @@ onMounted(() => {
   height: 40px;
   border-radius: 12px;
   border: none;
-  background: #f3f6fb;
-  color: #475569;
+  background: var(--surface-subtle);
+  color: var(--text-body);
   font-size: 24px;
   cursor: pointer;
   flex-shrink: 0;
@@ -1717,24 +1717,24 @@ onMounted(() => {
 
 .form-group label {
   font-size: 14px;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 .form-group label span {
-  color: #dc2626;
+  color: var(--danger-600);
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
   width: 100%;
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #fbfcff;
+  background: var(--surface-subtle);
   padding: 12px 14px;
   font-size: 14px;
-  color: #162033;
+  color: var(--text-primary);
   outline: none;
   transition: 0.2s ease;
   resize: vertical;
@@ -1750,7 +1750,7 @@ onMounted(() => {
   align-items: center;
   gap: 10px;
   padding: 0 2px;
-  color: #334155;
+  color: var(--text-body);
   font-size: 14px;
   flex-wrap: wrap;
 }
@@ -1761,22 +1761,22 @@ onMounted(() => {
   gap: 14px;
   min-height: 44px;
   padding: 0 14px;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed var(--stroke-strong);
   border-radius: 12px;
-  background: #f9fafb;
+  background: var(--surface-subtle);
 }
 
 .stock-readonly-value {
   font-size: 1.05rem;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
 .stock-adjust-link {
   margin-left: auto;
-  font-weight: 700;
-  color: #1677ff;
+  font-weight: 600;
+  color: var(--brand-600);
   text-decoration: none;
 }
 
@@ -1792,7 +1792,7 @@ onMounted(() => {
 .stock-readonly-hint {
   display: block;
   margin-top: 6px;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .image-preview-wrap {
@@ -1807,12 +1807,12 @@ onMounted(() => {
   height: 120px;
   border-radius: 18px;
   object-fit: cover;
-  border: 1px solid #dbe3ef;
-  background: #fff;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
 }
 
 .modal-footer {
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--stroke);
   padding: 16px;
   display: flex;
   justify-content: flex-end;

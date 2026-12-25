@@ -1231,7 +1231,7 @@ onMounted(() => {
 <style scoped>
 .dashboard-page {
   padding: 28px;
-  background: #f3f4f6;
+  background: var(--surface-subtle);
   min-height: 100vh;
 }
 
@@ -1247,13 +1247,13 @@ onMounted(() => {
   margin: 0;
   font-size: 32px;
   line-height: 1.15;
-  font-weight: 800;
-  color: #1f2a44;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 10px 0 12px;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 
@@ -1261,28 +1261,28 @@ onMounted(() => {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.98rem;
 }
 
 .breadcrumb .active {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .add-btn {
   border: none;
   background: var(--brand-600);
-  color: white;
+  color: var(--text-on-brand);
   padding: 14px 22px;
   border-radius: 16px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 10px 20px rgba(98, 4, 191, 0.18);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--brand-600) 18%, transparent);
 }
 
 .add-btn:disabled {
@@ -1317,15 +1317,15 @@ onMounted(() => {
 }
 
 .alert-error {
-  background: #fff1f2;
-  border-color: #fecdd3;
-  color: #be123c;
+  background: var(--danger-50);
+  border-color: var(--danger-50);
+  color: var(--danger-600);
 }
 
 .alert-success {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-  color: #15803d;
+  background: var(--success-50);
+  border-color: var(--success-200);
+  color: var(--success-700);
 }
 
 .alert-close {
@@ -1348,36 +1348,36 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
   padding: 20px 22px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--stroke-soft);
 }
 
 .stat-label {
   font-size: 0.98rem;
-  color: #6b7280;
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 
 .stat-value {
   font-size: 2rem;
-  font-weight: 800;
-  color: #1f2a44;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .stat-note {
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 0.95rem;
 }
 
 .toolbar-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
   padding: 18px;
   margin-bottom: 22px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--stroke-soft);
 }
 
 .toolbar-grid {
@@ -1401,14 +1401,14 @@ onMounted(() => {
   align-items: center;
   gap: 10px;
   height: 48px;
-  border: 1px solid #dbe2ea;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   padding: 0 14px;
 }
 
 .search-icon {
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 14px;
 }
 
@@ -1418,17 +1418,17 @@ onMounted(() => {
   background: transparent;
   width: 100%;
   font-size: 0.96rem;
-  color: #334155;
+  color: var(--text-body);
 }
 
 .filter-select {
   height: 48px;
-  border: 1px solid #dbe2ea;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   padding: 0 14px;
   font-size: 0.96rem;
-  color: #334155;
+  color: var(--text-body);
   outline: none;
 }
 
@@ -1438,18 +1438,18 @@ onMounted(() => {
   padding: 0 18px;
   border: none;
   border-radius: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .reset-btn {
-  background: #eef2f7;
-  color: #334155;
+  background: var(--surface-muted);
+  color: var(--text-body);
 }
 
 .refresh-btn {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--brand-50);
+  color: var(--brand-900);
 }
 
 .refresh-btn:disabled {
@@ -1458,9 +1458,9 @@ onMounted(() => {
 }
 
 .table-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--stroke-soft);
   overflow: hidden;
 }
 
@@ -1471,13 +1471,13 @@ onMounted(() => {
 .table-header h2 {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 800;
-  color: #1f2a44;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .table-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .loading-state {
@@ -1487,15 +1487,15 @@ onMounted(() => {
 
 .loading-state p {
   margin: 14px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
 .loader {
   width: 42px;
   height: 42px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #22c55e;
+  border: 4px solid var(--stroke);
+  border-top-color: var(--success-600);
   border-radius: 50%;
   margin: 0 auto;
   animation: spin 0.8s linear infinite;
@@ -1516,17 +1516,17 @@ onMounted(() => {
   text-align: left;
   padding: 14px 16px;
   font-size: 0.93rem;
-  color: #64748b;
-  font-weight: 700;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--stroke);
   white-space: nowrap;
 }
 
 .data-table td {
   padding: 16px;
   vertical-align: middle;
-  border-bottom: 1px solid #edf2f7;
-  color: #1f2937;
+  border-bottom: 1px solid var(--stroke-soft);
+  color: var(--text-primary);
   font-size: 0.96rem;
 }
 
@@ -1541,22 +1541,22 @@ onMounted(() => {
   height: 42px;
   border-radius: 999px;
   background: var(--brand-gradient);
-  color: white;
+  color: var(--text-on-brand);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.95rem;
   flex-shrink: 0;
 }
 
 .title-main {
-  font-weight: 700;
-  color: #1f2937;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .sub-text {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   margin-top: 4px;
 }
@@ -1569,27 +1569,27 @@ onMounted(() => {
   padding: 7px 14px;
   border-radius: 999px;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .status-badge.paid {
-  background: #dcfce7;
-  color: #16a34a;
+  background: var(--success-50);
+  color: var(--success-600);
 }
 
 .status-badge.unpaid {
-  background: #fef3c7;
-  color: #d97706;
+  background: var(--warning-200);
+  color: var(--warning-600);
 }
 
 .status-badge.cancelled {
-  background: #fee2e2;
-  color: #dc2626;
+  background: var(--danger-50);
+  color: var(--danger-600);
 }
 
 .status-badge.info {
-  background: #dbeafe;
-  color: #2563eb;
+  background: var(--brand-50);
+  color: var(--brand-600);
 }
 
 .action-buttons {
@@ -1604,25 +1604,25 @@ onMounted(() => {
   height: 38px;
   padding: 0 14px;
   border-radius: 14px;
-  background: white;
-  font-weight: 700;
+  background: var(--surface);
+  font-weight: 600;
   cursor: pointer;
   font-size: 0.92rem;
 }
 
 .btn-view {
-  border: 1px solid #bfdbfe;
-  color: #2563eb;
+  border: 1px solid var(--brand-200);
+  color: var(--brand-600);
 }
 
 .btn-edit {
-  border: 1px solid #fdba74;
-  color: #ea580c;
+  border: 1px solid var(--warning-200);
+  color: var(--warning-600);
 }
 
 .btn-delete {
-  border: 1px solid #fca5a5;
-  color: #dc2626;
+  border: 1px solid var(--danger-200);
+  color: var(--danger-600);
 }
 
 .btn-delete:disabled {
@@ -1637,12 +1637,12 @@ onMounted(() => {
 
 .empty-state h3 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--text-primary);
 }
 
 .empty-state p {
   margin: 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .modal-overlay {
@@ -1659,7 +1659,7 @@ onMounted(() => {
 .modal-card {
   width: min(760px, 100%);
   max-height: 90vh;
-  background: white;
+  background: var(--surface);
   border-radius: 22px;
   overflow: hidden;
   display: flex;
@@ -1675,23 +1675,23 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--stroke-soft);
   flex-shrink: 0;
 }
 
 .modal-header h2 {
   margin: 0;
-  color: #1f2937;
+  color: var(--text-primary);
 }
 
 .modal-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .close-btn {
   border: none;
-  background: #f1f5f9;
+  background: var(--surface-subtle);
   width: 40px;
   height: 40px;
   border-radius: 12px;
@@ -1722,20 +1722,20 @@ onMounted(() => {
 }
 
 .form-group label {
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
   font-size: 0.95rem;
 }
 
 .form-input {
   min-height: 46px;
-  border: 1px solid #dbe2ea;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   padding: 10px 14px;
   outline: none;
   font-size: 0.96rem;
-  color: #334155;
+  color: var(--text-body);
   box-sizing: border-box;
 }
 
@@ -1746,9 +1746,9 @@ onMounted(() => {
 
 .menu-permission-section {
   margin-top: 18px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   border-radius: 16px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   padding: 16px;
 }
 
@@ -1762,13 +1762,13 @@ onMounted(() => {
 
 .menu-permission-header h3 {
   margin: 0;
-  color: #1f2937;
+  color: var(--text-primary);
   font-size: 1.05rem;
 }
 
 .menu-permission-header p {
   margin: 6px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.92rem;
 }
 
@@ -1781,12 +1781,12 @@ onMounted(() => {
 
 .permission-action-btn {
   min-height: 34px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--stroke-strong);
   border-radius: 10px;
-  background: white;
-  color: #334155;
+  background: var(--surface);
+  color: var(--text-body);
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0 10px;
   cursor: pointer;
 }
@@ -1797,7 +1797,7 @@ onMounted(() => {
 }
 
 .permission-loading {
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 600;
   padding: 14px 0 2px;
 }
@@ -1812,7 +1812,7 @@ onMounted(() => {
 }
 
 .permission-summary {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--brand-700) !important;
 }
 
@@ -1826,7 +1826,7 @@ onMounted(() => {
 
 .permission-group h4 {
   margin: 0;
-  color: #1f2937;
+  color: var(--text-primary);
   font-size: 0.8rem;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -1839,7 +1839,7 @@ onMounted(() => {
   background: var(--brand-50);
   color: var(--brand-700);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1863,12 +1863,12 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--stroke);
   border-radius: 12px;
-  background: white;
+  background: var(--surface);
   padding: 8px 12px;
-  color: #334155;
-  font-weight: 700;
+  color: var(--text-body);
+  font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -1884,7 +1884,7 @@ onMounted(() => {
 
 .menu-permission-row.disabled {
   opacity: 0.58;
-  background: #f1f5f9;
+  background: var(--surface-subtle);
 }
 
 .permission-copy {
@@ -1897,7 +1897,7 @@ onMounted(() => {
 .permission-source {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-tertiary);
 }
 
 .switch-control {
@@ -1923,7 +1923,7 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: var(--stroke-strong);
   transition: background 0.15s ease;
 }
 
@@ -1935,7 +1935,7 @@ onMounted(() => {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
   transition: transform 0.15s ease;
 }
@@ -1953,8 +1953,8 @@ onMounted(() => {
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 22px;
-  border-top: 1px solid #edf2f7;
-  background: white;
+  border-top: 1px solid var(--stroke-soft);
+  background: var(--surface);
   flex-shrink: 0;
   position: sticky;
   bottom: 0;
@@ -1966,19 +1966,19 @@ onMounted(() => {
   height: 46px;
   padding: 0 18px;
   border-radius: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   border: none;
 }
 
 .secondary-btn {
-  background: #eef2f7;
-  color: #334155;
+  background: var(--surface-muted);
+  color: var(--text-body);
 }
 
 .save-btn {
   background: var(--brand-600);
-  color: white;
+  color: var(--text-on-brand);
 }
 
 .save-btn:disabled {

@@ -589,7 +589,7 @@ onMounted(() => {
 <style scoped>
 .suppliers-page {
   padding: 24px;
-  background: #f5f7fb;
+  background: var(--surface-subtle);
   min-height: 100vh;
 }
 
@@ -613,14 +613,14 @@ onMounted(() => {
 .page-title {
   margin: 0;
   font-size: 32px;
-  font-weight: 800;
-  color: #162033;
+  font-weight: 700;
+  color: var(--text-primary);
   line-height: 1.1;
 }
 
 .page-subtitle {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -630,7 +630,7 @@ onMounted(() => {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  color: #7b8496;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -653,10 +653,10 @@ onMounted(() => {
 .stat-card,
 .toolbar-card,
 .table-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 20px;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  border: 1px solid #eef1f6;
+  border: 1px solid var(--stroke-soft);
 }
 
 .stat-card {
@@ -666,14 +666,14 @@ onMounted(() => {
 
 .stat-label {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 
 .stat-value {
   font-size: clamp(24px, 3vw, 28px);
-  font-weight: 800;
-  color: #172033;
+  font-weight: 700;
+  color: var(--text-primary);
   line-height: 1.1;
   word-break: break-word;
 }
@@ -681,7 +681,7 @@ onMounted(() => {
 .stat-note {
   margin-top: 8px;
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   line-height: 1.5;
 }
 
@@ -713,19 +713,19 @@ onMounted(() => {
   width: 100%;
   height: 48px;
   border-radius: 14px;
-  border: 1px solid #dbe3ef;
-  background: #f9fbff;
+  border: 1px solid var(--stroke);
+  background: var(--surface-subtle);
   padding: 0 16px 0 44px;
   font-size: 14px;
   outline: none;
   transition: 0.2s ease;
-  color: #162033;
+  color: var(--text-primary);
 }
 
 .search-box input:focus {
   border-color: var(--brand-600);
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(98, 4, 191, 0.12);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 12%, transparent);
 }
 
 .search-icon {
@@ -733,7 +733,7 @@ onMounted(() => {
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 15px;
 }
 
@@ -752,12 +752,12 @@ onMounted(() => {
 .table-header h2 {
   margin: 0;
   font-size: 20px;
-  color: #162033;
+  color: var(--text-primary);
 }
 
 .table-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -775,23 +775,23 @@ onMounted(() => {
 .supplier-table td {
   padding: 16px;
   text-align: left;
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--stroke-soft);
   vertical-align: middle;
 }
 
 .supplier-table th {
   font-size: 13px;
-  color: #64748b;
-  font-weight: 700;
-  background: #fbfcfe;
+  color: var(--text-secondary);
+  font-weight: 600;
+  background: var(--surface-subtle);
 }
 
 .supplier-table td {
-  color: #334155;
+  color: var(--text-body);
 }
 
 .supplier-table tbody tr:hover {
-  background: #fafcff;
+  background: var(--surface-subtle);
 }
 
 .supplier-name-cell {
@@ -805,24 +805,24 @@ onMounted(() => {
   height: 42px;
   border-radius: 50%;
   background: var(--brand-gradient);
-  color: white;
+  color: var(--text-on-brand);
   display: grid;
   place-items: center;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
 .supplier-name {
-  font-weight: 700;
-  color: #162033;
+  font-weight: 600;
+  color: var(--text-primary);
   line-height: 1.4;
 }
 
 .supplier-meta {
   margin-top: 2px;
   font-size: 12px;
-  color: #7c8798;
+  color: var(--text-secondary);
   line-height: 1.4;
 }
 
@@ -830,14 +830,14 @@ onMounted(() => {
 .cell-text,
 .email-text,
 .address-text {
-  color: #162033;
+  color: var(--text-primary);
   font-weight: 600;
   line-height: 1.5;
 }
 
 .address-cell {
   max-width: 220px;
-  color: #334155;
+  color: var(--text-body);
 }
 
 .id-badge {
@@ -845,10 +845,10 @@ onMounted(() => {
   align-items: center;
   padding: 6px 10px;
   border-radius: 999px;
-  background: #eef4ff;
-  color: #2563eb;
+  background: var(--brand-50);
+  color: var(--brand-600);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .row-actions {
@@ -864,7 +864,7 @@ onMounted(() => {
 
 .empty-cell {
   text-align: center !important;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   padding: 32px !important;
 }
 
@@ -873,10 +873,10 @@ onMounted(() => {
 }
 
 .mobile-card {
-  border: 1px solid #edf2f7;
+  border: 1px solid var(--stroke-soft);
   border-radius: 18px;
   padding: 16px;
-  background: #fff;
+  background: var(--surface);
   margin-bottom: 14px;
 }
 
@@ -899,12 +899,12 @@ onMounted(() => {
   flex-direction: column;
   gap: 4px;
   font-size: 14px;
-  color: #334155;
+  color: var(--text-body);
 }
 
 .info-item .label {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -922,7 +922,7 @@ onMounted(() => {
 
 .mobile-empty {
   text-align: center;
-  color: #94a3b8;
+  color: var(--text-tertiary);
   padding: 24px 0;
 }
 
@@ -935,20 +935,20 @@ onMounted(() => {
 }
 
 .loading-state {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--brand-50);
+  color: var(--brand-600);
 }
 
 .error-state {
-  background: #fef2f2;
-  color: #dc2626;
+  background: var(--surface-subtle);
+  color: var(--danger-600);
 }
 
 .form-error {
   padding: 12px 14px;
   border-radius: 14px;
-  background: #fef2f2;
-  color: #dc2626;
+  background: var(--surface-subtle);
+  color: var(--danger-600);
   font-size: 14px;
   font-weight: 600;
 }
@@ -959,7 +959,7 @@ onMounted(() => {
   cursor: pointer;
   transition: 0.2s ease;
   border-radius: 14px;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -973,10 +973,10 @@ onMounted(() => {
 
 .btn-primary {
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--text-on-brand);
   height: 48px;
   padding: 0 18px;
-  box-shadow: 0 10px 20px rgba(98, 4, 191, 0.18);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--brand-600) 18%, transparent);
 }
 
 .btn-primary:hover {
@@ -984,28 +984,28 @@ onMounted(() => {
 }
 
 .btn-light {
-  background: #eef2f7;
-  color: #334155;
+  background: var(--surface-muted);
+  color: var(--text-body);
   height: 48px;
   padding: 0 16px;
 }
 
 .btn-outline {
-  background: #fff;
-  color: #2563eb;
-  border: 1px solid #cfe0ff;
+  background: var(--surface);
+  color: var(--brand-600);
+  border: 1px solid var(--brand-50);
 }
 
 .btn-warning {
-  background: #fff7ed;
-  color: #c2410c;
-  border: 1px solid #fed7aa;
+  background: var(--warning-50);
+  color: var(--danger-600);
+  border: 1px solid var(--warning-200);
 }
 
 .btn-danger {
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
+  background: var(--surface-subtle);
+  color: var(--danger-600);
+  border: 1px solid var(--danger-200);
 }
 
 .btn-sm {
@@ -1034,7 +1034,7 @@ onMounted(() => {
 .modal-card {
   width: 100%;
   max-width: 760px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 24px;
   box-shadow: 0 20px 60px rgba(15, 23, 42, 0.24);
   overflow: hidden;
@@ -1042,7 +1042,7 @@ onMounted(() => {
 
 .modal-header {
   padding: 20px 24px;
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--stroke-soft);
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -1052,12 +1052,12 @@ onMounted(() => {
 .modal-header h3 {
   margin: 0;
   font-size: 22px;
-  color: #162033;
+  color: var(--text-primary);
 }
 
 .modal-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -1066,8 +1066,8 @@ onMounted(() => {
   height: 40px;
   border-radius: 12px;
   border: none;
-  background: #f3f6fb;
-  color: #475569;
+  background: var(--surface-subtle);
+  color: var(--text-body);
   font-size: 24px;
   cursor: pointer;
 }
@@ -1100,23 +1100,23 @@ onMounted(() => {
 
 .form-group label {
   font-size: 14px;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
 }
 
 .form-group label span {
-  color: #dc2626;
+  color: var(--danger-600);
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
-  border: 1px solid #dbe3ef;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #fbfcff;
+  background: var(--surface-subtle);
   padding: 12px 14px;
   font-size: 14px;
-  color: #162033;
+  color: var(--text-primary);
   outline: none;
   transition: 0.2s ease;
   resize: vertical;
@@ -1125,8 +1125,8 @@ onMounted(() => {
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: var(--brand-600);
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(98, 4, 191, 0.12);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 12%, transparent);
 }
 
 .modal-footer {

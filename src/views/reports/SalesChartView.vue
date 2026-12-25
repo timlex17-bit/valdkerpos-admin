@@ -405,7 +405,7 @@ onMounted(() => {
 <style scoped>
 .chart-page {
   padding: 24px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   min-height: 100vh;
 }
 .page-header {
@@ -419,12 +419,12 @@ onMounted(() => {
 .page-title {
   margin: 0;
   font-size: 2rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 .page-subtitle {
   margin: 8px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 .breadcrumb {
@@ -433,12 +433,12 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.92rem;
 }
 .breadcrumb .active {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 .page-actions {
   display: flex;
@@ -454,32 +454,32 @@ onMounted(() => {
 .summary-card {
   border-radius: 20px;
   padding: 22px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
 }
 .summary-card p {
   margin: 0;
-  color: #475569;
-  font-weight: 700;
+  color: var(--text-body);
+  font-weight: 600;
 }
 .summary-card h3 {
   margin: 10px 0 8px;
-  color: #111827;
+  color: var(--text-primary);
   font-size: 1.55rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .summary-card span {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.92rem;
 }
-.summary-card.emerald { background: #ecfdf5; }
-.summary-card.blue { background: #eff6ff; }
-.summary-card.violet { background: #f5f3ff; }
+.summary-card.emerald { background: var(--success-50); }
+.summary-card.blue { background: var(--brand-50); }
+.summary-card.violet { background: var(--surface-subtle); }
 .chart-card,
 .payment-card,
 .alert-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
   overflow: hidden;
@@ -492,22 +492,22 @@ onMounted(() => {
   margin-bottom: 22px;
 }
 .alert-card.error {
-  background: #fef2f2;
-  border-color: #fecaca;
-  color: #b91c1c;
+  background: var(--surface-subtle);
+  border-color: var(--danger-200);
+  color: var(--danger-600);
 }
 .card-header {
   padding: 20px 22px 16px;
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--stroke-soft);
 }
 .card-header h2 {
   margin: 0;
   font-size: 1.15rem;
-  color: #111827;
+  color: var(--text-primary);
 }
 .card-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 .line-chart-wrap {
   display: grid;
@@ -520,8 +520,8 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #64748b;
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 .line-chart-area {
   position: relative;
@@ -537,33 +537,33 @@ onMounted(() => {
 }
 .sales-line {
   fill: none;
-  stroke: #16a34a;
+  stroke: var(--success-600);
   stroke-width: 4;
 }
 .profit-line {
   fill: none;
-  stroke: #2563eb;
+  stroke: var(--brand-600);
   stroke-width: 3;
   stroke-dasharray: 8 6;
 }
 .sales-point {
-  fill: #16a34a;
+  fill: var(--success-600);
 }
 .profit-point {
-  fill: #2563eb;
+  fill: var(--brand-600);
 }
 .x-labels {
   display: flex;
   justify-content: space-between;
   gap: 8px;
   margin-top: 12px;
-  color: #475569;
-  font-weight: 700;
+  color: var(--text-body);
+  font-weight: 600;
   font-size: 0.85rem;
 }
 .chart-empty {
   padding: 36px 24px;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 .payment-list {
   padding: 20px 22px 24px;
@@ -578,13 +578,13 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 .progress-track {
   width: 100%;
   height: 12px;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: var(--surface-muted);
   overflow: hidden;
 }
 .progress-fill {
@@ -593,7 +593,7 @@ onMounted(() => {
   background: var(--brand-gradient);
 }
 .payment-meta {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.88rem;
 }
 .btn {
@@ -601,7 +601,7 @@ onMounted(() => {
   padding: 0 16px;
   border: none;
   border-radius: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -610,11 +610,11 @@ onMounted(() => {
   cursor: not-allowed;
 }
 .btn-light {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
 }
 .btn-light:hover {
-  background: #e2e8f0;
+  background: var(--surface-muted);
 }
 @media (max-width: 1100px) {
   .summary-grid {

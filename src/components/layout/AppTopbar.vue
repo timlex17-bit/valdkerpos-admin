@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { clearModuleContract } from '@/services/moduleContract'
+import AppIcon from '@/components/icons/AppIcon.vue'
 
 type AppLocale = 'en' | 'id' | 'tet'
 
@@ -61,32 +62,51 @@ const logout = () => {
 </script>
 
 <template>
-  <header class="topbar" :class="{ dark: props.isDark }">
+  <header class="topbar">
     <div class="topbar-left">
       <!-- The shop's name moved to the top of the sidebar, above "Admin
            panel", where it sits beside the menu it applies to. -->
-      <button class="mobile-menu-btn" type="button" @click="emit('toggle-mobile-sidebar')">
-        ☰
+      <button
+        class="icon-btn mobile-menu-btn"
+        type="button"
+        :aria-label="t('menu.navigation')"
+        @click="emit('toggle-mobile-sidebar')"
+      >
+        <AppIcon name="menu" :size="20" />
       </button>
     </div>
 
     <div class="topbar-right">
-      <div class="language-switcher">
-        <select v-model="currentLanguage" class="language-select">
+      <label class="language-switcher">
+        <AppIcon name="globe" :size="18" class="language-icon" />
+        <select v-model="currentLanguage" class="language-select" :aria-label="t('loginPage.language')">
           <option value="en">English</option>
           <option value="id">Indonesia</option>
           <option value="tet">Tetun</option>
         </select>
-    </div>
+        <AppIcon name="chevron_down" :size="14" class="language-caret" />
+      </label>
 
-      <button class="icon-btn" type="button" @click="emit('toggle-dark')">
-        {{ props.isDark ? '☀' : '🌙' }}
+      <button
+        class="icon-btn"
+        type="button"
+        :aria-label="props.isDark ? t('loginPage.lightMode') : t('loginPage.darkMode')"
+        :title="props.isDark ? t('loginPage.lightMode') : t('loginPage.darkMode')"
+        @click="emit('toggle-dark')"
+      >
+        <AppIcon :name="props.isDark ? 'sun' : 'moon'" :size="18" />
       </button>
 
       <div class="profile-wrap">
-        <button class="profile-btn" type="button" @click="emit('toggle-profile')">
+        <button
+          class="profile-btn"
+          type="button"
+          :aria-expanded="props.profileOpen ? 'true' : 'false'"
+          @click="emit('toggle-profile')"
+        >
           <span class="avatar">{{ userInitial }}</span>
           <span class="profile-name">{{ props.userName }}</span>
+          <AppIcon name="chevron_down" :size="14" class="profile-caret" :class="{ open: props.profileOpen }" />
         </button>
 
         <div v-if="props.profileOpen" class="profile-dropdown">
@@ -97,8 +117,12 @@ const logout = () => {
             Restore this line once a profile page exists:
             <button class="dropdown-item" type="button" @click="openProfile">{{ t('profile') }}</button>
           -->
-          <button class="dropdown-item" type="button" @click="openSettings">{{ t('settings') }}</button>
+          <button class="dropdown-item" type="button" @click="openSettings">
+            <AppIcon name="settings" :size="16" />
+            {{ t('settings') }}
+          </button>
           <button class="dropdown-item danger" type="button" @click="logout">
+            <AppIcon name="logout" :size="16" />
             {{ t('logout') }}
           </button>
         </div>
@@ -109,43 +133,51 @@ const logout = () => {
 
 <style scoped>
 .topbar {
-  background: #ffffff;
-  padding: 16px 24px;
-  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 15;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-}
-
-.topbar.dark {
-  background: #0f172a;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: #fff;
+  height: 64px;
+  padding: 0 24px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--stroke-soft);
 }
 
 .topbar-left,
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.mobile-menu-btn,
 .icon-btn {
-  width: 40px;
-  height: 40px;
-  border: 1px solid #e5e7eb;
-  background: white;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.topbar.dark .mobile-menu-btn,
-.topbar.dark .icon-btn {
-  background: #111827;
-  color: white;
-  border-color: rgba(255, 255, 255, 0.08);
+.icon-btn:hover {
+  background: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.icon-btn:focus-visible,
+.profile-btn:focus-visible,
+.language-select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .mobile-menu-btn {
@@ -153,46 +185,44 @@ const logout = () => {
 }
 
 .language-switcher {
+  position: relative;
   display: flex;
   align-items: center;
 }
 
-.language-select {
-  min-width: 120px;
-  height: 40px;
-  padding: 0 40px 0 12px;
-  border: 1px solid #e5e7eb;
-  background-color: #ffffff;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #111827;
-  cursor: pointer;
-  outline: none;
+.language-icon,
+.language-caret {
+  position: absolute;
+  pointer-events: none;
+  color: var(--text-tertiary);
+}
 
+.language-icon {
+  left: 11px;
+}
+
+.language-caret {
+  right: 11px;
+}
+
+.language-select {
+  height: 38px;
+  min-width: 132px;
+  padding: 0 32px 0 36px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-body);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  -moz-appearance: none;
-
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'><path fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px;
 }
 
-.language-select:focus {
-  border-color: var(--brand-600);
-  box-shadow: 0 0 0 3px rgba(98, 4, 191, 0.15);
-}
-
-.topbar.dark .language-select {
-  background-color: #111827;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.topbar.dark .language-select {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23cbd5e1'><path fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/></svg>");
+.language-select:hover {
+  background: var(--surface-muted);
 }
 
 .profile-wrap {
@@ -200,31 +230,33 @@ const logout = () => {
 }
 
 .profile-btn {
-  border: 1px solid #e5e7eb;
-  background: white;
-  border-radius: 12px;
-  padding: 6px 10px;
   display: flex;
   align-items: center;
   gap: 8px;
+  height: 38px;
+  padding: 0 10px 0 4px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
   cursor: pointer;
 }
 
-.topbar.dark .profile-btn {
-  background: #111827;
-  color: white;
-  border-color: rgba(255, 255, 255, 0.08);
+.profile-btn:hover {
+  background: var(--surface-muted);
 }
 
 .avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: var(--brand-gradient);
-  color: white;
+  width: 30px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 999px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -233,52 +265,66 @@ const logout = () => {
   font-weight: 600;
 }
 
+.profile-caret {
+  color: var(--text-tertiary);
+  transition: transform 0.2s ease;
+}
+
+.profile-caret.open {
+  transform: rotate(180deg);
+}
+
 .profile-dropdown {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: 180px;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
-  padding: 8px;
   z-index: 40;
-}
-
-.topbar.dark .profile-dropdown {
-  background: #111827;
-  border-color: rgba(255, 255, 255, 0.08);
+  width: 200px;
+  padding: 6px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
 }
 
 .dropdown-item {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
   border: none;
+  border-radius: var(--radius-sm);
   background: transparent;
+  color: var(--text-body);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
   text-align: left;
-  padding: 10px 12px;
-  border-radius: 10px;
   cursor: pointer;
-  color: inherit;
 }
 
 .dropdown-item:hover {
-  background: #f3f4f6;
-}
-
-.topbar.dark .dropdown-item:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surface-muted);
+  color: var(--text-primary);
 }
 
 .dropdown-item.danger {
-  color: #dc2626;
+  color: var(--danger-600);
+}
+
+.dropdown-item.danger:hover {
+  background: var(--danger-50);
+  color: var(--danger-600);
 }
 
 @media (max-width: 1024px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
   .mobile-menu-btn {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .profile-name {
@@ -286,11 +332,8 @@ const logout = () => {
   }
 
   .language-select {
-    min-width: 96px;
-    font-size: 13px;
-    padding: 0 34px 0 10px;
-    background-position: right 10px center;
-    background-size: 14px;
+    min-width: 0;
+    width: 96px;
   }
 }
 </style>

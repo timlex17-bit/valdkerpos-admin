@@ -351,7 +351,7 @@ onMounted(() => {
 <style scoped>
 .dashboard-page {
   padding: 28px;
-  background: #f3f4f6;
+  background: var(--surface-subtle);
   min-height: 100vh;
 }
 .page-header {
@@ -365,12 +365,12 @@ onMounted(() => {
   margin: 0;
   font-size: 32px;
   line-height: 1.15;
-  font-weight: 800;
-  color: #1f2a44;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 .page-subtitle {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -379,26 +379,26 @@ onMounted(() => {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  color: #7b8496;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 .breadcrumb .active {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 .add-btn {
   border: none;
   background: var(--brand-600);
-  color: white;
+  color: var(--text-on-brand);
   padding: 14px 22px;
   border-radius: 16px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 10px 20px rgba(98, 4, 191, 0.18);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--brand-600) 18%, transparent);
 }
 .add-btn span {
   font-size: 1.3rem;
@@ -411,32 +411,32 @@ onMounted(() => {
   margin-bottom: 22px;
 }
 .stat-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
   padding: 20px 22px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--stroke-soft);
 }
 .stat-label {
   font-size: 0.98rem;
-  color: #6b7280;
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 .stat-value {
   font-size: 2rem;
-  font-weight: 800;
-  color: #1f2a44;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 .stat-note {
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 0.95rem;
 }
 .toolbar-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
   padding: 18px;
   margin-bottom: 22px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--stroke-soft);
 }
 .toolbar-grid {
   display: grid;
@@ -449,13 +449,13 @@ onMounted(() => {
   align-items: center;
   gap: 10px;
   height: 48px;
-  border: 1px solid #dbe2ea;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   padding: 0 14px;
 }
 .search-icon {
-  color: #94a3b8;
+  color: var(--text-tertiary);
   font-size: 14px;
 }
 .search-box input {
@@ -464,22 +464,22 @@ onMounted(() => {
   background: transparent;
   width: 100%;
   font-size: 0.96rem;
-  color: #334155;
+  color: var(--text-body);
 }
 .reset-btn {
   height: 48px;
   padding: 0 18px;
   border: none;
   border-radius: 14px;
-  background: #eef2f7;
-  color: #334155;
-  font-weight: 700;
+  background: var(--surface-muted);
+  color: var(--text-body);
+  font-weight: 600;
   cursor: pointer;
 }
 .table-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--stroke-soft);
   overflow: hidden;
 }
 .table-header {
@@ -488,12 +488,12 @@ onMounted(() => {
 .table-header h2 {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 800;
-  color: #1f2a44;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 .table-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 .table-wrap {
   overflow-x: auto;
@@ -508,41 +508,41 @@ onMounted(() => {
   text-align: left;
   padding: 14px 16px;
   font-size: 0.93rem;
-  color: #64748b;
-  font-weight: 700;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--text-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--stroke);
 }
 .data-table td {
   padding: 16px;
   vertical-align: middle;
-  border-bottom: 1px solid #edf2f7;
-  color: #1f2937;
+  border-bottom: 1px solid var(--stroke-soft);
+  color: var(--text-primary);
   font-size: 0.96rem;
 }
 .ref-main {
-  color: #2563eb;
-  font-weight: 800;
+  color: var(--brand-600);
+  font-weight: 700;
 }
 .ref-sub {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   margin-top: 4px;
 }
 .title-main {
-  font-weight: 700;
-  color: #1f2937;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 .unit-avatar {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #dbeafe, #eff6ff);
-  border: 1px solid #dbeafe;
+  background: var(--brand-50);
+  border: 1px solid var(--brand-50);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #2563eb;
-  font-weight: 800;
+  color: var(--brand-600);
+  font-weight: 700;
   font-size: 1rem;
 }
 .status-badge {
@@ -553,11 +553,11 @@ onMounted(() => {
   padding: 7px 14px;
   border-radius: 999px;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .status-badge.paid {
-  background: #dcfce7;
-  color: #16a34a;
+  background: var(--success-50);
+  color: var(--success-600);
 }
 .action-buttons {
   display: flex;
@@ -570,22 +570,22 @@ onMounted(() => {
   height: 38px;
   padding: 0 14px;
   border-radius: 14px;
-  background: white;
-  font-weight: 700;
+  background: var(--surface);
+  font-weight: 600;
   cursor: pointer;
   font-size: 0.92rem;
 }
 .btn-view {
-  border: 1px solid #bfdbfe;
-  color: #2563eb;
+  border: 1px solid var(--brand-200);
+  color: var(--brand-600);
 }
 .btn-edit {
-  border: 1px solid #fdba74;
-  color: #ea580c;
+  border: 1px solid var(--warning-200);
+  color: var(--warning-600);
 }
 .btn-delete {
-  border: 1px solid #fca5a5;
-  color: #dc2626;
+  border: 1px solid var(--danger-200);
+  color: var(--danger-600);
 }
 .btn-delete:disabled {
   opacity: 0.65;
@@ -597,11 +597,11 @@ onMounted(() => {
 }
 .empty-state h3 {
   margin: 0 0 8px;
-  color: #1f2937;
+  color: var(--text-primary);
 }
 .empty-state p {
   margin: 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 .modal-overlay {
   position: fixed;
@@ -615,7 +615,7 @@ onMounted(() => {
 }
 .modal-card {
   width: min(620px, 100%);
-  background: white;
+  background: var(--surface);
   border-radius: 22px;
   overflow: hidden;
 }
@@ -624,19 +624,19 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--stroke-soft);
 }
 .modal-header h2 {
   margin: 0;
-  color: #1f2937;
+  color: var(--text-primary);
 }
 .modal-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 .close-btn {
   border: none;
-  background: #f1f5f9;
+  background: var(--surface-subtle);
   width: 40px;
   height: 40px;
   border-radius: 12px;
@@ -660,27 +660,27 @@ onMounted(() => {
   grid-column: 1 / -1;
 }
 .form-group label {
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--text-body);
   font-size: 0.95rem;
 }
 .form-input {
   height: 46px;
-  border: 1px solid #dbe2ea;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   padding: 0 14px;
   outline: none;
   font-size: 0.96rem;
-  color: #334155;
+  color: var(--text-body);
   box-sizing: border-box;
 }
 .preview-box {
   margin-top: 18px;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--stroke-strong);
   border-radius: 18px;
   padding: 20px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -688,25 +688,25 @@ onMounted(() => {
 }
 .preview-label {
   font-size: 0.85rem;
-  color: #64748b;
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 .preview-avatar {
   width: 72px;
   height: 72px;
   border-radius: 22px;
-  background: linear-gradient(135deg, #dbeafe, #eff6ff);
-  color: #2563eb;
+  background: var(--brand-50);
+  color: var(--brand-600);
   font-size: 1.7rem;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .preview-name {
   font-size: 1rem;
-  font-weight: 700;
-  color: #1f2937;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 .modal-actions {
   display: flex;
@@ -719,24 +719,24 @@ onMounted(() => {
   height: 46px;
   padding: 0 18px;
   border-radius: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   border: none;
 }
 .secondary-btn {
-  background: #eef2f7;
-  color: #334155;
+  background: var(--surface-muted);
+  color: var(--text-body);
 }
 .save-btn {
   background: var(--brand-600);
-  color: white;
+  color: var(--text-on-brand);
 }
 .save-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
 }
 .error-text {
-  color: #dc2626;
+  color: var(--danger-600);
   font-size: 0.88rem;
 }
 @media (max-width: 1100px) {

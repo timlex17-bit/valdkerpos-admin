@@ -58,11 +58,7 @@
     <section class="stats-grid">
       <article class="stat-card success">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v12" />
-            <path d="M8 11l4 4 4-4" />
-            <path d="M4 21h16" />
-          </svg>
+          <AppIcon name="download" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('backupPage.autoBackupStatus') }}</p>
@@ -73,10 +69,7 @@
 
       <article class="stat-card info">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 3" />
-          </svg>
+          <AppIcon name="shifts" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('backupPage.nextScheduled') }}</p>
@@ -87,10 +80,7 @@
 
       <article class="stat-card primary">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 12l2 2 4-4" />
-            <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
-          </svg>
+          <AppIcon name="check" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('backupPage.lastSuccessful') }}</p>
@@ -101,11 +91,7 @@
 
       <article class="stat-card warning">
         <div class="stat-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <path d="M7 10l5 5 5-5" />
-            <path d="M12 15V3" />
-          </svg>
+          <AppIcon name="download" :size="24" />
         </div>
         <div>
           <p class="stat-label">{{ t('backupPage.retentionPolicy') }}</p>
@@ -213,10 +199,7 @@
 
         <div class="restore-box">
           <div class="restore-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
+            <AppIcon name="refresh" :size="24" />
           </div>
 
           <h3>{{ t('backupPage.restoreCarefully') }}</h3>
@@ -565,6 +548,7 @@
 </template>
 
 <script setup lang="ts">
+import AppIcon from '@/components/icons/AppIcon.vue'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import CheckboxField from '@/components/form/CheckboxField.vue'
 import { useI18n } from 'vue-i18n'
@@ -1253,7 +1237,7 @@ onMounted(async () => {
 <style scoped>
 .page {
   padding: 24px;
-  background: #f8fafc;
+  background: var(--surface-subtle);
   min-height: 100vh;
 }
 
@@ -1275,13 +1259,13 @@ onMounted(async () => {
 .page-title {
   margin: 0;
   font-size: 2rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .page-subtitle {
   margin: 8px 0 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 1rem;
 }
 
@@ -1291,12 +1275,12 @@ onMounted(async () => {
   flex-wrap: wrap;
   gap: 8px;
   font-size: 0.92rem;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .breadcrumb .active {
   color: var(--brand-600);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .page-header__actions {
@@ -1317,19 +1301,19 @@ onMounted(async () => {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
 }
 
 .stat-card.success {
-  border-top: 4px solid #16a34a;
+  border-top: 4px solid var(--success-600);
 }
 
 .stat-card.info {
-  border-top: 4px solid #0ea5e9;
+  border-top: 4px solid var(--info-600);
 }
 
 .stat-card.primary {
@@ -1337,7 +1321,7 @@ onMounted(async () => {
 }
 
 .stat-card.warning {
-  border-top: 4px solid #f59e0b;
+  border-top: 4px solid var(--warning-600);
 }
 
 .stat-icon {
@@ -1353,8 +1337,8 @@ onMounted(async () => {
 }
 
 .stat-card.info .stat-icon {
-  background: #eff6ff;
-  color: #0ea5e9;
+  background: var(--brand-50);
+  color: var(--info-600);
 }
 
 .stat-card.primary .stat-icon {
@@ -1363,8 +1347,8 @@ onMounted(async () => {
 }
 
 .stat-card.warning .stat-icon {
-  background: #fffbeb;
-  color: #f59e0b;
+  background: var(--warning-50);
+  color: var(--warning-600);
 }
 
 .stat-icon svg {
@@ -1375,20 +1359,20 @@ onMounted(async () => {
 .stat-label {
   margin: 0;
   font-size: 0.88rem;
-  font-weight: 700;
-  color: #64748b;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .stat-value {
   margin: 6px 0 4px;
   font-size: 1.25rem;
-  font-weight: 800;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .stat-meta {
   margin: 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 0.92rem;
 }
 
@@ -1400,15 +1384,15 @@ onMounted(async () => {
 }
 
 .panel-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 20px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
 }
 
 .card-header {
   padding: 22px 22px 18px;
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--stroke-soft);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -1419,12 +1403,12 @@ onMounted(async () => {
 .card-header h2 {
   margin: 0;
   font-size: 1.25rem;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .card-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .status-pill {
@@ -1434,17 +1418,17 @@ onMounted(async () => {
   padding: 0 14px;
   border-radius: 999px;
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .status-pill.active {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--success-50);
+  color: var(--success-700);
 }
 
 .status-pill.inactive {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-50);
+  color: var(--danger-700);
 }
 
 .settings-grid {
@@ -1471,13 +1455,13 @@ onMounted(async () => {
 
 .field-label {
   font-size: 0.95rem;
-  font-weight: 700;
-  color: #1f2937;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .field-help {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
@@ -1485,11 +1469,11 @@ onMounted(async () => {
 .form-select {
   width: 100%;
   min-height: 48px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--stroke-strong);
   border-radius: 12px;
   padding: 0 14px;
-  background: #fff;
-  color: #111827;
+  background: var(--surface);
+  color: var(--text-primary);
   font-size: 0.98rem;
   outline: none;
   transition: 0.2s ease;
@@ -1498,7 +1482,7 @@ onMounted(async () => {
 .form-input:focus,
 .form-select:focus {
   border-color: var(--brand-600);
-  box-shadow: 0 0 0 4px rgba(98, 4, 191, 0.1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 10%, transparent);
 }
 
 .checkbox-grid {
@@ -1513,11 +1497,11 @@ onMounted(async () => {
   align-items: center;
   gap: 10px;
   padding: 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--stroke);
   border-radius: 14px;
-  background: #f9fafb;
+  background: var(--surface-subtle);
   font-weight: 600;
-  color: #374151;
+  color: var(--text-body);
 }
 
 .action-row {
@@ -1532,7 +1516,7 @@ onMounted(async () => {
   border-radius: 999px;
   border: none;
   padding: 4px;
-  background: #cbd5e1;
+  background: var(--stroke-strong);
   cursor: pointer;
   position: relative;
   transition: 0.2s ease;
@@ -1546,7 +1530,7 @@ onMounted(async () => {
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   display: block;
   transform: translateX(0);
   transition: 0.2s ease;
@@ -1584,13 +1568,13 @@ onMounted(async () => {
 
 .restore-box h3 {
   margin: 0 0 10px;
-  color: #111827;
+  color: var(--text-primary);
   font-size: 1.2rem;
 }
 
 .restore-box p {
   margin: 0 0 14px;
-  color: #6b7280;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
@@ -1598,7 +1582,7 @@ onMounted(async () => {
   text-align: left;
   padding-left: 18px;
   margin: 0 0 18px;
-  color: #374151;
+  color: var(--text-body);
   line-height: 1.8;
 }
 
@@ -1638,26 +1622,26 @@ onMounted(async () => {
 .data-table thead th {
   text-align: left;
   padding: 18px 16px;
-  color: #1677ff;
+  color: var(--brand-600);
   font-size: 0.96rem;
-  font-weight: 800;
-  border-bottom: 1px solid #e5e7eb;
-  background: #fcfdff;
+  font-weight: 700;
+  border-bottom: 1px solid var(--stroke);
+  background: var(--surface-subtle);
 }
 
 .data-table tbody td {
   padding: 16px;
-  border-bottom: 1px solid #eef2f7;
-  color: #1f2937;
+  border-bottom: 1px solid var(--stroke-soft);
+  color: var(--text-primary);
   vertical-align: middle;
 }
 
 .data-table tbody tr:hover {
-  background: #f9fbff;
+  background: var(--surface-subtle);
 }
 
 .primary-text {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .type-badge,
@@ -1668,32 +1652,32 @@ onMounted(async () => {
   padding: 0 12px;
   border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .type-badge.auto {
   background: rgba(14, 165, 233, 0.12);
-  color: #0369a1;
+  color: var(--brand-900);
 }
 
 .type-badge.manual {
   background: rgba(22, 163, 74, 0.12);
-  color: #166534;
+  color: var(--success-700);
 }
 
 .status-badge.success {
   background: rgba(34, 197, 94, 0.12);
-  color: #166534;
+  color: var(--success-700);
 }
 
 .status-badge.failed {
   background: rgba(239, 68, 68, 0.12);
-  color: #b91c1c;
+  color: var(--danger-600);
 }
 
 .status-badge.running {
   background: rgba(245, 158, 11, 0.14);
-  color: #b45309;
+  color: var(--warning-600);
 }
 
 .action-col {
@@ -1712,7 +1696,7 @@ onMounted(async () => {
   border-radius: 10px;
   padding: 0 12px;
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1723,27 +1707,27 @@ onMounted(async () => {
 
 .btn-action.view {
   background: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
+  color: var(--brand-600);
 }
 
 .btn-action.download {
   background: rgba(14, 165, 233, 0.12);
-  color: #0ea5e9;
+  color: var(--info-600);
 }
 
 .btn-action.restore {
   background: rgba(34, 197, 94, 0.14);
-  color: #15803d;
+  color: var(--success-700);
 }
 
 .btn-action.delete {
   background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
+  color: var(--danger-600);
 }
 
 .empty-cell {
   text-align: center;
-  color: #6b7280;
+  color: var(--text-secondary);
   padding: 30px !important;
 }
 
@@ -1753,7 +1737,7 @@ onMounted(async () => {
   border-radius: 12px;
   padding: 0 18px;
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -1768,17 +1752,17 @@ onMounted(async () => {
 }
 
 .btn-light {
-  background: #f3f4f6;
-  color: #111827;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
 }
 
 .btn-light:hover:not(:disabled) {
-  background: #e5e7eb;
+  background: var(--surface-muted);
 }
 
 .btn-primary {
   background: var(--brand-600);
-  color: #fff;
+  color: var(--text-on-brand);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -1787,7 +1771,7 @@ onMounted(async () => {
 
 .btn-success {
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--text-on-brand);
 }
 
 .btn-success:hover:not(:disabled) {
@@ -1809,7 +1793,7 @@ onMounted(async () => {
 .modal-container {
   width: 100%;
   max-width: 720px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
   overflow: hidden;
@@ -1825,18 +1809,18 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 16px;
   padding: 22px 24px 16px;
-  border-bottom: 1px solid #eef2f7;
+  border-bottom: 1px solid var(--stroke-soft);
 }
 
 .modal-header h2 {
   margin: 0;
   font-size: 1.4rem;
-  color: #111827;
+  color: var(--text-primary);
 }
 
 .modal-header p {
   margin: 6px 0 0;
-  color: #6b7280;
+  color: var(--text-secondary);
 }
 
 .close-btn {
@@ -1844,7 +1828,7 @@ onMounted(async () => {
   height: 42px;
   border: none;
   border-radius: 12px;
-  background: #f3f4f6;
+  background: var(--surface-subtle);
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -1862,16 +1846,16 @@ onMounted(async () => {
 .detail-item {
   padding: 16px;
   border-radius: 16px;
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
+  background: var(--surface-subtle);
+  border: 1px solid var(--stroke);
 }
 
 .detail-label {
   display: block;
   margin-bottom: 6px;
   font-size: 0.84rem;
-  font-weight: 700;
-  color: #64748b;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .restore-form {
@@ -1883,9 +1867,9 @@ onMounted(async () => {
 .warning-box {
   padding: 16px;
   border-radius: 16px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  color: #92400e;
+  background: var(--warning-50);
+  border: 1px solid var(--warning-200);
+  color: var(--warning-700);
 }
 
 .warning-box strong {
@@ -1903,7 +1887,7 @@ onMounted(async () => {
   height: 16px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.45);
-  border-top-color: #fff;
+  border-top-color: var(--stroke-soft);
   animation: spin 0.8s linear infinite;
   flex-shrink: 0;
 }
@@ -1911,8 +1895,8 @@ onMounted(async () => {
 .spinner-dark {
   width: 22px;
   height: 22px;
-  border: 3px solid #bfdbfe;
-  border-top-color: #1d4ed8;
+  border: 3px solid var(--brand-200);
+  border-top-color: var(--brand-600);
 }
 
 @keyframes spin {
@@ -1933,9 +1917,9 @@ onMounted(async () => {
   width: min(640px, calc(100% - 32px));
   padding: 14px 18px;
   border-radius: 16px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1e3a8a;
+  background: var(--brand-50);
+  border: 1px solid var(--brand-200);
+  color: var(--brand-900);
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
 }
 
@@ -1946,7 +1930,7 @@ onMounted(async () => {
 
 .elapsed {
   font-variant-numeric: tabular-nums;
-  color: #3b82f6;
+  color: var(--brand-600);
 }
 
 .result-notice {
@@ -1966,15 +1950,15 @@ onMounted(async () => {
 }
 
 .result-notice.success {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #166534;
+  background: var(--success-50);
+  border: 1px solid var(--success-200);
+  color: var(--success-700);
 }
 
 .result-notice.error {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: var(--surface-subtle);
+  border: 1px solid var(--danger-200);
+  color: var(--danger-700);
 }
 
 .close-btn.small {
@@ -1992,16 +1976,16 @@ onMounted(async () => {
 .disabled-hint {
   margin: 12px 0 0 !important;
   font-size: 0.9rem;
-  color: #92400e !important;
+  color: var(--warning-700) !important;
   text-align: left;
 }
 
 .error-box {
   padding: 16px;
   border-radius: 16px;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
+  background: var(--surface-subtle);
+  border: 1px solid var(--danger-200);
+  color: var(--danger-700);
 }
 
 .error-box p {
@@ -2012,9 +1996,9 @@ onMounted(async () => {
 .preview-box {
   padding: 16px;
   border-radius: 16px;
-  background: #fff;
-  border: 2px solid #fca5a5;
-  color: #1f2937;
+  background: var(--surface);
+  border: 2px solid var(--danger-200);
+  color: var(--text-primary);
 }
 
 .preview-box p {
@@ -2025,12 +2009,12 @@ onMounted(async () => {
 .danger-headline {
   margin: 0 !important;
   font-size: 1.05rem;
-  font-weight: 800;
-  color: #b91c1c;
+  font-weight: 700;
+  color: var(--danger-600);
 }
 
 .muted {
-  color: #6b7280;
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
@@ -2045,23 +2029,23 @@ onMounted(async () => {
 .preview-table td {
   text-align: left;
   padding: 8px 10px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--stroke-soft);
 }
 
 .preview-table th {
-  color: #64748b;
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .danger-cell {
-  color: #b91c1c;
-  font-weight: 800;
+  color: var(--danger-600);
+  font-weight: 700;
 }
 
 .warning-list {
   margin: 10px 0 0;
   padding-left: 18px;
-  color: #92400e;
+  color: var(--warning-700);
   line-height: 1.6;
 }
 
@@ -2071,9 +2055,9 @@ onMounted(async () => {
   gap: 10px;
   padding: 14px;
   border-radius: 14px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  color: #7c2d12;
+  background: var(--warning-50);
+  border: 1px solid var(--warning-200);
+  color: var(--danger-700);
   line-height: 1.6;
 }
 
@@ -2082,12 +2066,12 @@ onMounted(async () => {
 }
 
 .btn-danger {
-  background: #dc2626;
-  color: #fff;
+  background: var(--danger-600);
+  color: var(--text-on-brand);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #b91c1c;
+  background: var(--danger-600);
 }
 
 .modal-container {
@@ -2100,12 +2084,12 @@ onMounted(async () => {
   right: 22px;
   bottom: 22px;
   z-index: 1200;
-  background: #111827;
-  color: #fff;
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
   padding: 14px 18px;
   border-radius: 14px;
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .fade-enter-active,
