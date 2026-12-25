@@ -107,7 +107,9 @@ const id = {
     submitting: 'Mohon tunggu...',
     footer: 'Akses aman untuk pemilik dan staf.',
     fillAllFields: 'Kode toko, nama pengguna, dan kata sandi wajib diisi semua.',
-    failed: 'Login gagal. Periksa kembali kode toko, nama pengguna, dan kata sandi.',
+    fillCredentials: 'Nama pengguna dan kata sandi wajib diisi.',
+    shopCodeRequired: 'Akun ini login dengan kode toko. Masukkan kode toko lalu coba lagi.',
+    failed: 'Login gagal. Periksa kembali nama pengguna dan kata sandi.',
   },
 
   dashboardPage: {

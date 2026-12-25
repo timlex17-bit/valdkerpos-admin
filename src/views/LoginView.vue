@@ -67,6 +67,10 @@ const router = useRouter()
 const { t, locale } = useI18n()
 
 const shopCode = ref('')
+// Back-office roles sign in with username and password alone; the backend
+// takes their shop from their account. Cashiers still need the shop code, so
+// the field appears when the backend asks for it (or was remembered).
+const showShopCode = ref(false)
 const username = ref('')
 const password = ref('')
 const rememberMe = ref(false)
@@ -88,13 +92,20 @@ const currentLanguage = computed<AppLocale>({
   },
 })
 
+const SHOP_CODE_REQUIRED = 'shop_code is required'
+
 const canSubmit = computed(() => {
   return (
-    shopCode.value.trim() !== '' &&
+    (!showShopCode.value || shopCode.value.trim() !== '') &&
     username.value.trim() !== '' &&
     password.value.trim() !== ''
   )
 })
+
+const isShopCodeRequiredError = (error: unknown): boolean => {
+  const data = (error as { response?: { data?: { detail?: unknown } } })?.response?.data
+  return data?.detail === SHOP_CODE_REQUIRED
+}
 
 const toggleDark = () => {
   isDark.value = !isDark.value
@@ -171,17 +182,21 @@ const handleLogin = async () => {
   errorMessage.value = ''
 
   if (!canSubmit.value) {
-    errorMessage.value = t('loginPage.fillAllFields')
+    errorMessage.value = showShopCode.value
+      ? t('loginPage.fillAllFields')
+      : t('loginPage.fillCredentials')
     return
   }
 
   try {
     isLoading.value = true
 
-    const payload = {
-      shop_code: shopCode.value.trim(),
+    const payload: Record<string, string> = {
       username: username.value.trim(),
       password: password.value,
+    }
+    if (showShopCode.value && shopCode.value.trim()) {
+      payload.shop_code = shopCode.value.trim()
     }
 
     const { data } = await api.post<LoginResponse>(API_LOGIN_URL, payload)
@@ -196,6 +211,11 @@ const handleLogin = async () => {
     // first page they may open.
     router.replace('/dashboard')
   } catch (error: unknown) {
+    if (isShopCodeRequiredError(error)) {
+      showShopCode.value = true
+      errorMessage.value = t('loginPage.shopCodeRequired')
+      return
+    }
     errorMessage.value = getApiErrorMessage(error, t('loginPage.failed'))
   } finally {
     isLoading.value = false
@@ -217,6 +237,7 @@ onMounted(() => {
 
   if (savedRemember) {
     shopCode.value = localStorage.getItem('remember_shop_code') || ''
+    showShopCode.value = shopCode.value !== ''
     username.value = localStorage.getItem('remember_username') || ''
   }
 })
@@ -282,7 +303,7 @@ onMounted(() => {
           </div>
 
           <form class="login-form" @submit.prevent="handleLogin">
-            <div class="form-group">
+            <div v-if="showShopCode" class="form-group">
               <label for="shopCode">{{ t('loginPage.shopCode') }}</label>
               <input
                 id="shopCode"

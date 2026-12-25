@@ -107,7 +107,9 @@ const en = {
     submitting: 'Please wait...',
     footer: 'Secure access for owners and staff.',
     fillAllFields: 'Shop code, username and password must all be filled in.',
-    failed: 'Login failed. Please check the shop code, username and password.',
+    fillCredentials: 'Username and password must both be filled in.',
+    shopCodeRequired: 'This account signs in with a shop code. Enter your shop code and try again.',
+    failed: 'Login failed. Please check your username and password.',
   },
 
   dashboardPage: {

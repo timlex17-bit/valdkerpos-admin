@@ -107,7 +107,9 @@ const tet = {
     submitting: 'Hein hela...',
     footer: 'Asesu seguru ba na’in no funsionáriu.',
     fillAllFields: 'Kódigu loja, naran uzuáriu, no password tenke prenxe hotu.',
-    failed: 'Login la konsege. Favor haree fali kódigu loja, naran uzuáriu, no password.',
+    fillCredentials: 'Naran uzuáriu no password tenke prenxe.',
+    shopCodeRequired: "Konta ida-ne'e tama ho kódigu loja. Hatama kódigu loja no koko fali.",
+    failed: 'Login la konsege. Favor haree fali naran uzuáriu no password.',
   },
 
   dashboardPage: {
