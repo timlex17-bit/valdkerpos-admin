@@ -226,12 +226,6 @@
               <button class="save-btn" :disabled="saving" @click="saveExpense">
                 {{ saving ? t('common.saving') : t('common.save') }}
               </button>
-              <button class="info-btn" :disabled="saving" @click="saveAndAddAnother">
-                {{ t('common.saveAndAddAnother') }}
-              </button>
-              <button class="info-btn" :disabled="saving" @click="saveAndContinueEditing">
-                {{ t('common.saveAndContinueEditing') }}
-              </button>
               <button class="secondary-btn full-width" :disabled="saving" @click="closeModal">
                 {{ t('common.cancel') }}
               </button>
@@ -454,57 +448,6 @@ async function saveExpense() {
     await fetchExpenses()
     closeModal()
     resetForm()
-  } catch (error: any) {
-    formError.value = getApiErrorMessage(error, t('expensePage.messages.saveFailed'))
-  } finally {
-    saving.value = false
-  }
-}
-
-async function saveAndAddAnother() {
-  if (!validateForm()) return
-
-  saving.value = true
-  formError.value = ''
-
-  try {
-    const payload = buildPayload()
-
-    await api.post(ENDPOINTS.EXPENSES, payload, {
-      headers: { 'Content-Type': 'application/json' },
-    })
-
-    await fetchExpenses()
-    resetForm()
-  } catch (error: any) {
-    formError.value = getApiErrorMessage(error, t('expensePage.messages.saveFailed'))
-  } finally {
-    saving.value = false
-  }
-}
-
-async function saveAndContinueEditing() {
-  if (!validateForm()) return
-
-  saving.value = true
-  formError.value = ''
-
-  try {
-    const payload = buildPayload()
-
-    if (isEditMode.value && editingId.value !== null) {
-      await api.patch(`${ENDPOINTS.EXPENSES}${editingId.value}/`, payload, {
-        headers: { 'Content-Type': 'application/json' },
-      })
-    } else {
-      const response = await api.post(ENDPOINTS.EXPENSES, payload, {
-        headers: { 'Content-Type': 'application/json' },
-      })
-      editingId.value = response?.data?.id ?? null
-      isEditMode.value = true
-    }
-
-    await fetchExpenses()
   } catch (error: any) {
     formError.value = getApiErrorMessage(error, t('expensePage.messages.saveFailed'))
   } finally {
@@ -991,8 +934,7 @@ onMounted(() => {
 }
 
 .secondary-btn,
-.save-btn,
-.info-btn {
+.save-btn {
   height: 46px;
   padding: 0 18px;
   border-radius: 14px;
@@ -1008,11 +950,6 @@ onMounted(() => {
 
 .save-btn {
   background: var(--brand-600);
-  color: white;
-}
-
-.info-btn {
-  background: #0ea5b7;
   color: white;
 }
 
