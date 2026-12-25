@@ -1,33 +1,122 @@
 /*
-  Brand tokens, taken from the Android app (res/values/colors.xml) so the
-  dashboard and the POS read as one product. #6204BF has 9.17:1 contrast on
-  white, so the same value works as a button background under white text and
-  as text on white.
+  Design tokens. Every colour on screen should come from here, so the light
+  and dark themes stay in step: the dark values live under
+  :root[data-theme='dark'], which AdminLayout and LoginView set on <html>.
 
-  Green, red and amber are NOT brand colours here: they keep meaning a status
-  (paid, danger, warning), exactly as state_success / state_danger do on
-  Android.
+  One accent (brand), cool neutrals, and four status families. Green, red,
+  amber and sky are NOT brand colours: they keep meaning a status (paid,
+  danger, warning, info).
+
+  Scales: -50 is a tinted background, -200 a border on that background,
+  -600 the solid colour (button background under white text, or text on
+  white; 4.5:1 or better), -700 stronger text on a -50 background.
 */
 :root {
-  --brand-25: #faf6ff;
-  --brand-50: #f5ecfe;
-  --brand-100: #ebd9fd;
-  --brand-200: #d7b3fa;
-  --brand-400: #9b4de8;
-  --brand-600: #6204bf;
-  --brand-700: #50039b;
-  --brand-900: #3c0375;
-  --brand-gradient: linear-gradient(135deg, #8b3dea 0%, #6204bf 55%, #50039b 100%);
-  --brand-shadow: 0 8px 20px rgba(98, 4, 191, 0.22);
+  color-scheme: light;
 
-  --app-bg: #f4f6fa;
+  --brand-25: #f7f7ff;
+  --brand-50: #f0efff;
+  --brand-100: #e3e1ff;
+  --brand-200: #c9c5ff;
+  --brand-400: #8b84ff;
+  --brand-600: #5b4dff;
+  --brand-700: #4a3ae6;
+  --brand-900: #2d2391;
+  --brand-gradient: linear-gradient(135deg, #7368ff 0%, #5b4dff 60%, #4a3ae6 100%);
+  --brand-shadow: 0 6px 16px rgba(91, 77, 255, 0.24);
+
+  --success-50: #ecfdf3;
+  --success-200: #abefc6;
+  --success-600: #087443;
+  --success-700: #05603a;
+  --warning-50: #fffaeb;
+  --warning-200: #fedf89;
+  --warning-600: #b54708;
+  --warning-700: #93370d;
+  --danger-50: #fef3f2;
+  --danger-200: #fecdca;
+  --danger-600: #d92d20;
+  --danger-700: #b42318;
+  --info-50: #f0f9ff;
+  --info-200: #b9e6fe;
+  --info-600: #026aa2;
+  --info-700: #065986;
+
+  --app-bg: #f6f7f9;
   --surface: #ffffff;
-  --surface-subtle: #f8fafc;
-  --stroke: #e5e7eb;
-  --stroke-soft: #eef2f7;
-  --text-primary: #111827;
-  --text-secondary: #64748b;
-  --text-tertiary: #94a3b8;
+  --surface-subtle: #f9fafb;
+  --surface-muted: #f2f4f7;
+  --surface-inverse: #101828;
+  --text-on-inverse: #ffffff;
+  --stroke: #e4e7ec;
+  --stroke-soft: #eef0f3;
+  --stroke-strong: #d0d5dd;
+  --text-primary: #101828;
+  --text-body: #344054;
+  --text-secondary: #667085;
+  --text-tertiary: #98a2b3;
+  --text-on-brand: #ffffff;
+  --overlay: rgba(16, 24, 40, 0.48);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --focus-ring: 0 0 0 4px rgba(91, 77, 255, 0.16);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand-25: #15142a;
+  --brand-50: #1b1936;
+  --brand-100: #242149;
+  --brand-200: #39346f;
+  --brand-400: #8b84ff;
+  --brand-600: #6c60ff;
+  --brand-700: #a7a1ff;
+  --brand-900: #d6d3ff;
+  --brand-gradient: linear-gradient(135deg, #8077ff 0%, #6c60ff 60%, #5a4cf0 100%);
+  --brand-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+
+  --success-50: rgba(71, 205, 137, 0.12);
+  --success-200: rgba(71, 205, 137, 0.32);
+  --success-600: #47cd89;
+  --success-700: #75e0a7;
+  --warning-50: rgba(253, 176, 34, 0.12);
+  --warning-200: rgba(253, 176, 34, 0.32);
+  --warning-600: #fdb022;
+  --warning-700: #fec84b;
+  --danger-50: rgba(249, 112, 102, 0.12);
+  --danger-200: rgba(249, 112, 102, 0.32);
+  --danger-600: #f97066;
+  --danger-700: #fda29b;
+  --info-50: rgba(54, 191, 250, 0.12);
+  --info-200: rgba(54, 191, 250, 0.32);
+  --info-600: #36bffa;
+  --info-700: #7cd4fd;
+
+  --app-bg: #0c0d10;
+  --surface: #15171c;
+  --surface-subtle: #1a1d23;
+  --surface-muted: #21242b;
+  --surface-inverse: #f2f4f7;
+  --text-on-inverse: #101828;
+  --stroke: #2a2e36;
+  --stroke-soft: #22252c;
+  --stroke-strong: #3a3f49;
+  --text-primary: #f2f4f7;
+  --text-body: #d0d5dd;
+  --text-secondary: #98a2b3;
+  --text-tertiary: #6b7383;
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --focus-ring: 0 0 0 4px rgba(108, 96, 255, 0.28);
 }
 
 * {
@@ -45,7 +134,9 @@ body,
 
 body {
   min-width: 320px;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
   background: var(--app-bg);
   color: var(--text-primary);
 }
